@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="description" content="Get in touch with GenZ Solutions — request a quote for your custom Python Django, Java Spring Boot or ASP.NET Core project, share your requirements and reach us on WhatsApp, email and more." />
+  <meta name="keywords" content="contact, request a quote, Django project enquiry, Spring Boot project, ASP.NET Core project, student project help, WhatsApp" />
+  <meta name="author" content="GenZ Solutions" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Contact &amp; Get a Quote | GenZ Solutions" />
+  <meta property="og:description" content="Tell us about your project and get a fast, friendly quote with full source code, docs and 1-on-1 support." />
+  <meta property="og:site_name" content="GenZ Solutions" />
+
+  <title>Contact &amp; Get a Quote | GenZ Solutions</title>
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body data-page="contact">
+
+  <!-- Preloader -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <div class="preloader__logo"><i class="fa-solid fa-bolt"></i></div>
+      <div class="preloader__bar"><span></span></div>
+      <p class="preloader__text">GenZ<span>Solutions</span></p>
+    </div>
+  </div>
+
+  <!-- Shared chrome (scroll bar, background, navbar, footer) is injected by script.js -->
+  <main>
+
+    <!-- Page hero -->
+    <section class="page-hero">
+      <div class="container">
+        <span class="page-hero__eyebrow" data-aos="fade-up"><i class="fa-solid fa-paper-plane"></i> Get Started</span>
+        <h1 data-aos="fade-up" data-aos-delay="60">Contact &amp; <span class="gradient-text">Get a Quote</span></h1>
+        <p data-aos="fade-up" data-aos-delay="120">
+          Tell us about your project and we'll get back within hours with a friendly,
+          no-pressure quote — complete with source code, docs and 1-on-1 support.
+        </p>
+      </div>
+    </section>
+
+    <!-- Request a quote form -->
+    <section class="section pt-0" id="quote">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-10">
+            <form class="quote-form glass" id="quoteForm" novalidate data-aos="fade-up">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label" for="fullName">Full Name</label>
+                  <input type="text" class="form-control" id="fullName" required placeholder="Your name" />
+                  <div class="invalid-feedback">Please enter your name.</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="college">College Name</label>
+                  <input type="text" class="form-control" id="college" placeholder="Your college" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="email">Email</label>
+                  <input type="email" class="form-control" id="email" required placeholder="you@example.com" />
+                  <div class="invalid-feedback">Please enter a valid email.</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="whatsapp">WhatsApp Number</label>
+                  <input type="tel" class="form-control" id="whatsapp" placeholder="+91 XXXXXXXXXX" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="projectTitle">Project Title</label>
+                  <input type="text" class="form-control" id="projectTitle" placeholder="e.g. Hospital Management System" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="technology">Technology</label>
+                  <select class="form-select" id="technology">
+                    <option selected>Python Django</option>
+                    <option>Java Spring Boot</option>
+                    <option>ASP.NET Core (C#)</option>
+                    <option>Django + REST API</option>
+                    <option>Spring Boot + REST API</option>
+                    <option>ASP.NET Core + Web API</option>
+                    <option>Django / Spring Boot / ASP.NET + MySQL</option>
+                    <option>Django / Spring Boot / ASP.NET + PostgreSQL / SQL Server</option>
+                    <option>Frontend only (₹150)</option>
+                    <option>Backend only — code, no DB (₹200)</option>
+                    <option>Other / Not sure</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="deadline">Deadline</label>
+                  <input type="date" class="form-control" id="deadline" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="budget">Budget</label>
+                  <select class="form-select" id="budget">
+                    <option selected>₹249 — Medium</option>
+                    <option>₹499 — Standard</option>
+                    <option>Custom budget</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="description">Project Description</label>
+                  <textarea class="form-control" id="description" rows="4" placeholder="Tell us what you need…"></textarea>
+                </div>
+
+                <!-- Upload requirement (UI only) -->
+                <div class="col-12">
+                  <label class="upload-box" id="uploadBox">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <span id="uploadText">Upload Requirement (PDF / DOC / Image)</span>
+                    <input type="file" id="requirementFile" hidden />
+                  </label>
+                </div>
+
+                <div class="col-12 text-center mt-2">
+                  <button type="submit" class="btn btn-gradient btn-lg btn-ripple">
+                    <i class="fa-solid fa-paper-plane me-2"></i>Submit Request
+                  </button>
+                </div>
+              </div>
+
+              <!-- Success message -->
+              <div class="form-success" id="formSuccess" hidden>
+                <i class="fa-solid fa-circle-check"></i>
+                <p>Thanks! Your request has been received. We'll reach out shortly.</p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact details + map -->
+    <section class="section section--dark" id="contact">
+      <div class="container">
+        <div class="section__head text-center" data-aos="fade-up">
+          <span class="eyebrow">Reach Out</span>
+          <h2 class="section__title">Get In <span class="gradient-text">Touch</span></h2>
+          <p class="section__lead">Have a question? We're one message away.</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <div class="row g-3" id="contactGrid"></div>
+          </div>
+
+          <!-- Map -->
+          <div class="col-lg-7" data-aos="fade-left">
+            <div class="map-card glass">
+              <iframe
+                title="GenZ Solutions location"
+                src="https://www.google.com/maps?q=Bangalore,India&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
