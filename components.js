@@ -1,7 +1,7 @@
 /* =================================================================
    GenZ Solutions — components.js
    Reusable custom elements. Use them in any page as plain HTML tags:
-     <stack-showcase>  hero code window that rotates through the stacks
+     <stack-showcase>  hero slideshow with one slide per stack
      <tech-marquee>    moving strip of technologies
      <stack-cards>     one card per stack, linking to the enquiry form
      <brace-cursor>    braces that follow the pointer (added automatically)
@@ -21,11 +21,12 @@
   // `tech` must match an option in the Technology list on contact.html
   const STACKS = [
     {
-      name: "Django", icon: "fa-brands fa-python", accent: "#34d399", tech: "Python Django",
+      name: "Django",
+      headline: "Admin dashboards and booking sites", app: "Clinic Admin", view: "bars",
+      icon: "fa-brands fa-python", accent: "#34d399", tech: "Python Django",
       file: "views.py", host: "localhost:8000", db: "SQLite · PostgreSQL",
       text: "Go from idea to working app quickly, with an admin panel and login built in.",
       points: ["Admin dashboards", "Content and booking sites", "REST APIs"],
-      bars: [45, 70, 55, 88, 64, 96],
       code: [
         `${key("from")} django.shortcuts ${key("import")} render`,
         `${key("from")} .models ${key("import")} Project`,
@@ -40,11 +41,12 @@
       ],
     },
     {
-      name: "Spring Boot", icon: "fa-brands fa-java", accent: "#fb923c", tech: "Java Spring Boot",
+      name: "Spring Boot",
+      headline: "Secure systems for growing businesses", app: "Order Manager", view: "list",
+      icon: "fa-brands fa-java", accent: "#fb923c", tech: "Java Spring Boot",
       file: "ProjectController.java", host: "localhost:8080", db: "MySQL · PostgreSQL",
       text: "Structured Java backends for business apps that need clear layers and security.",
       points: ["Business systems", "Secure REST APIs", "Role-based access"],
-      bars: [60, 48, 82, 58, 92, 76],
       code: [
         key("@RestController"),
         `${key("@RequestMapping")}(${str('"/projects"')})`,
@@ -61,11 +63,12 @@
       ],
     },
     {
-      name: "ASP.NET Core", icon: "fa-solid fa-hashtag", accent: "#a78bfa", tech: "ASP.NET Core (C#)",
+      name: "ASP.NET Core",
+      headline: "Company portals and reports", app: "Staff Portal", view: "ring",
+      icon: "fa-solid fa-hashtag", accent: "#a78bfa", tech: "ASP.NET Core (C#)",
       file: "ProjectsController.cs", host: "localhost:5000", db: "SQL Server · PostgreSQL",
       text: "Fast C# web apps and APIs that fit well with Microsoft tools and SQL Server.",
       points: ["Company portals", "Web APIs", "Reports and dashboards"],
-      bars: [72, 90, 50, 78, 62, 86],
       code: [
         key("[ApiController]"),
         `${key("[Route(")}${str('"projects"')}${key(")]")}`,
@@ -81,11 +84,12 @@
       ],
     },
     {
-      name: "Frontend", icon: "fa-solid fa-palette", accent: "#22d3ee", tech: "Frontend only",
+      name: "Frontend",
+      headline: "Portfolios and business websites", app: "My Portfolio", view: "tiles",
+      icon: "fa-solid fa-palette", accent: "#22d3ee", tech: "Frontend only",
       file: "app.js", host: "localhost:5500", db: "Works with any backend",
       text: "Responsive, modern pages in HTML, CSS and JavaScript, on their own or with a backend.",
       points: ["Portfolios", "Landing pages", "Business websites"],
-      bars: [38, 58, 74, 66, 84, 98],
       code: [
         `${key("const")} grid = document`,
         `  .${fn("querySelector")}(${str('"#projects"')});`,
@@ -111,55 +115,37 @@
   ];
 
   /* ---------------------------------------------------------------- */
+  // Small illustrative app screens shown beside the code
+  const APP_VIEWS = {
+    bars: `<div class="app-bars">${[45, 70, 55, 88, 64, 96].map((h) => `<span style="--h:${h / 100}"></span>`).join("")}</div>`,
+    list: `<div class="app-list">${"<span><i></i><b></b><em></em></span>".repeat(4)}</div>`,
+    ring: `<div class="app-ring"><span></span></div>`,
+    tiles: `<div class="app-tiles">${"<span></span>".repeat(4)}</div>`,
+  };
+
   class StackShowcase extends HTMLElement {
     connectedCallback() {
       if (this.ready) return;
       this.ready = true;
+      this.setAttribute("role", "region");
+      this.setAttribute("aria-roledescription", "carousel");
+      this.setAttribute("aria-label", "What we build and teach");
       this.innerHTML = `
-        <div class="showcase__tabs" role="tablist" aria-label="Technologies we build with">
-          ${STACKS.map((s, i) => `
-            <button type="button" role="tab" id="stackTab${i}" aria-controls="stackPanel" style="--accent:${s.accent}">
-              <i class="${s.icon}" aria-hidden="true"></i>${s.name}<span class="showcase__progress"></span>
-            </button>`).join("")}
-        </div>
-        <div class="showcase__window" role="tabpanel" id="stackPanel">
-            <div class="showcase__bar">
-              <span class="dot dot--red"></span><span class="dot dot--amber"></span><span class="dot dot--green"></span>
-              <span class="showcase__file"></span>
-              <button type="button" class="showcase__pause"></button>
-            </div>
-            <div class="showcase__body">
-              <pre><code></code></pre>
-              <div class="showcase__app" aria-hidden="true">
-                <span class="showcase__host"></span>
-                <strong>Dashboard</strong>
-                <div class="showcase__bars">${"<span></span>".repeat(6)}</div>
-                <span class="showcase__row"></span><span class="showcase__row"></span>
-              </div>
-            </div>
-        </div>
-        <div class="showcase__chips">
-          <div class="showcase__chip"><i class="fa-solid fa-database" aria-hidden="true"></i><span><strong>Database</strong><small class="showcase__db"></small></span></div>
-          <div class="showcase__chip"><i class="fa-solid fa-video" aria-hidden="true"></i><span><strong>1-on-1 Mentoring</strong><small>Live on Google Meet</small></span></div>
+        <div class="showcase__stage">${STACKS.map((s, i) => this.slide(s, i)).join("")}</div>
+        <div class="showcase__controls">
+          <div class="showcase__track" aria-hidden="true">${STACKS.map((s) => `<span style="--accent:${s.accent}"><i></i></span>`).join("")}</div>
+          <button type="button" data-step="-1" aria-label="Previous slide"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+          <button type="button" class="showcase__pause"></button>
+          <button type="button" data-step="1" aria-label="Next slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
         </div>`;
 
-      this.tabs = [...this.querySelectorAll('[role="tab"]')];
+      this.slides = [...this.querySelectorAll(".slide")];
+      this.marks = [...this.querySelectorAll(".showcase__track span")];
       this.pause = this.querySelector(".showcase__pause");
 
-      this.tabs.forEach((tab, i) => {
-        tab.addEventListener("click", () => { this.stopAuto(); this.show(i); });
-        // The progress bar is also the timer, so pausing it pauses the rotation
-        tab.querySelector(".showcase__progress").addEventListener("animationend", () => this.show((i + 1) % STACKS.length));
-      });
-      this.querySelector('[role="tablist"]').addEventListener("keydown", (e) => {
-        const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-        if (!step) return;
-        e.preventDefault();
-        const next = (this.index + step + STACKS.length) % STACKS.length;
-        this.stopAuto();
-        this.show(next);
-        this.tabs[next].focus();
-      });
+      // The progress line is also the timer, so pausing it pauses the slideshow
+      this.marks.forEach((m) => m.firstElementChild.addEventListener("animationend", () => this.go(1)));
+      this.querySelectorAll("[data-step]").forEach((b) => b.addEventListener("click", () => this.go(+b.dataset.step)));
       this.pause.addEventListener("click", () => {
         root.toggleAttribute("data-motion-off");
         this.labelPause();
@@ -171,33 +157,54 @@
         new IntersectionObserver(([e]) => this.classList.toggle("is-offscreen", !e.isIntersecting)).observe(this);
       }
       this.labelPause();
-      this.show(0);
+      this.index = 0;
+      this.slides[0].classList.add("is-active");
+      this.marks[0].classList.add("is-active");
     }
 
-    stopAuto() { this.classList.remove("is-auto"); }
+    slide(s, i) {
+      return `
+        <article class="slide" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${STACKS.length}: ${s.name}" style="--accent:${s.accent}">
+          <header class="slide__head">
+            <span class="slide__icon"><i class="${s.icon}" aria-hidden="true"></i></span>
+            <div><strong>${s.name}</strong><span>${s.headline}</span></div>
+          </header>
+          <div class="slide__window">
+            <div class="slide__bar">
+              <span class="dot dot--red"></span><span class="dot dot--amber"></span><span class="dot dot--green"></span>
+              <span class="slide__file">${s.file}</span>
+            </div>
+            <div class="slide__body">
+              <pre><code>${s.code.map((line, n) => `<span class="code-line" style="--i:${n}">${line || " "}</span>`).join("")}</code></pre>
+              <div class="slide__app" aria-hidden="true">
+                <span class="slide__host">${s.host}</span>
+                <strong>${s.app}</strong>
+                ${APP_VIEWS[s.view]}
+              </div>
+            </div>
+          </div>
+          <div class="slide__chips">
+            <div><i class="fa-solid fa-database" aria-hidden="true"></i><span><strong>Database</strong><small>${s.db}</small></span></div>
+            <div><i class="fa-solid fa-video" aria-hidden="true"></i><span><strong>1-on-1 Mentoring</strong><small>Live on Google Meet</small></span></div>
+          </div>
+        </article>`;
+    }
 
     labelPause() {
       const off = root.hasAttribute("data-motion-off");
       this.pause.setAttribute("aria-label", off ? "Play animations" : "Pause animations");
-      this.pause.title = off ? "Play animations" : "Pause animations";
       this.pause.innerHTML = `<i class="fa-solid ${off ? "fa-play" : "fa-pause"}" aria-hidden="true"></i>`;
     }
 
-    show(i) {
-      const s = STACKS[i];
-      this.index = i;
-      this.style.setProperty("--accent", s.accent);
-      this.tabs.forEach((t, n) => {
-        t.setAttribute("aria-selected", String(n === i));
-        t.tabIndex = n === i ? 0 : -1;
+    go(step) {
+      const from = this.index;
+      this.index = (from + step + STACKS.length) % STACKS.length;
+      this.style.setProperty("--dir", step);
+      this.slides.forEach((el, n) => {
+        el.classList.toggle("is-active", n === this.index);
+        el.classList.toggle("is-leaving", n === from);
       });
-      this.querySelector("#stackPanel").setAttribute("aria-labelledby", `stackTab${i}`);
-      this.querySelector(".showcase__file").textContent = s.file;
-      this.querySelector(".showcase__host").textContent = s.host;
-      this.querySelector(".showcase__db").textContent = s.db;
-      this.querySelector("code").innerHTML = s.code
-        .map((line, n) => `<span class="code-line" style="--i:${n}">${line || " "}</span>`).join("");
-      this.querySelectorAll(".showcase__bars span").forEach((b, n) => { b.style.transform = `scaleY(${s.bars[n] / 100})`; });
+      this.marks.forEach((el, n) => el.classList.toggle("is-active", n === this.index));
     }
   }
 
