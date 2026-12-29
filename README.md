@@ -23,7 +23,9 @@ Contact details are set once, near the top of `script.js` (`WHATSAPP_NUMBER`, `W
 
 ## Deploy
 
-Upload the folder to any static host, such as GitHub Pages, Netlify or Vercel, and turn on HTTPS.
+The site is live on Cloudflare Pages: https://genz-solutions.pages.dev
+
+Publish only the web files (not this README or `ownership.txt`). `_headers` sets the security headers on Cloudflare.
 
 ## Third-party libraries
 
