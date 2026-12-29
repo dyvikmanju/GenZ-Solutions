@@ -183,7 +183,7 @@
     ["Readable Code", "fa-code", "Well-structured examples that are easy to follow and extend."],
     ["Modern UI", "fa-wand-magic-sparkles", "Clean, polished interfaces built with current tools."],
     ["Responsive Design", "fa-mobile-screen-button", "Layouts designed for mobile, tablet and desktop."],
-    ["Built For Professionals", "fa-briefcase", "Portfolio, business and internal web apps built to your brief."],
+    ["Built For Professionals", "fa-briefcase", "We build to your brief, then teach you how it was made."],
     ["Current Technologies", "fa-microchip", "Django, Spring Boot and ASP.NET Core with good practices."],
     ["Honest By Design", "fa-scale-balanced", "We teach and mentor. We never complete assessed work for students."],
     ["Support After Handover", "fa-headset", "Questions and minor fixes are covered as agreed in your quote."],
@@ -217,20 +217,14 @@
   ];
 
   /* ---- Shared chrome config (edit these with your real details) ---- */
-  const WHATSAPP_NUMBER = "+91 XXXXXXXXXX";            // TODO: your real number
-  const WHATSAPP_LINK = "https://wa.me/910000000000"; // TODO: replace 91XXXXXXXXXX
-  const EMAIL = "yourmail@gmail.com";
-  // The enquiry form stays switched off until the real number is set above
-  const WHATSAPP_READY = !WHATSAPP_LINK.includes("0000000000");
+  const WHATSAPP_NUMBER = "+91 80731 08052";
+  const WHATSAPP_LINK = "https://wa.me/918073108052";
+  const EMAIL = "dyvikmanju5@gmail.com";
 
-  // Contact channels: [label, value, icon, gradient]
+  // Contact channels: [label, value, icon, link]
   const CONTACTS = [
-    ["Email", EMAIL, "fa-solid fa-envelope"],
-    ["WhatsApp", WHATSAPP_NUMBER, "fa-brands fa-whatsapp"],
-    ["Instagram", "@genzsolutions", "fa-brands fa-instagram"],
-    ["LinkedIn", "/company/genzsolutions", "fa-brands fa-linkedin-in"],
-    ["GitHub", "/genzsolutions", "fa-brands fa-github"],
-    ["Location", "Bangalore, India", "fa-solid fa-location-dot"],
+    ["WhatsApp", WHATSAPP_NUMBER, "fa-brands fa-whatsapp", WHATSAPP_LINK],
+    ["Email", EMAIL, "fa-solid fa-envelope", `mailto:${EMAIL}`],
   ];
 
 
@@ -510,17 +504,17 @@
     // Contact cards
     const cg = $("#contactGrid");
     if (cg) {
-      CONTACTS.forEach(([label, value, icon], i) => {
+      CONTACTS.forEach(([label, value, icon, link], i) => {
         const col = document.createElement("div");
-        col.className = "col-sm-6 col-lg-12";
-        col.setAttribute("data-aos", "fade-right");
+        col.className = "col-md-6";
+        col.setAttribute("data-aos", "fade-up");
         col.setAttribute("data-aos-delay", String((i % 3) * 60));
         col.innerHTML = `
           <div class="contact-card">
             <div class="contact-card__icon"><i class="${icon}"></i></div>
             <div>
               <div class="contact-card__label">${label}</div>
-              <div class="contact-card__value">${value}</div>
+              <a class="contact-card__value" href="${link}">${value}</a>
             </div>
           </div>`;
         cg.appendChild(col);
@@ -810,10 +804,6 @@
 
       const status = $("#formStatus");
       status.hidden = false;
-      if (!WHATSAPP_READY) {
-        status.textContent = "This form is not connected yet, so nothing was sent. Please check back soon.";
-        return;
-      }
       const message = $$("[data-label]", form)
         .filter((f) => f.value.trim())
         .map((f) => `${f.dataset.label}: ${f.value.trim()}`)
@@ -991,7 +981,7 @@
                 <div class="footer__social">
                   <a href="${WHATSAPP_LINK}" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
                 </div>
-                <p class="footer__contact"><i class="fa-solid fa-envelope"></i> ${EMAIL}</p>
+                <p class="footer__contact"><i class="fa-solid fa-envelope"></i> <a href="mailto:${EMAIL}">${EMAIL}</a></p>
                 <ul class="footer__links footer__links--inline">
                   <li><a href="terms.html">Terms</a></li>
                   <li><a href="terms.html#refunds">Refunds</a></li>
