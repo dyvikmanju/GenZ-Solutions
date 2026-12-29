@@ -10,6 +10,10 @@ python -m http.server 8000
 
 Open http://localhost:8000.
 
+## Components
+
+`components.js` defines reusable HTML tags with no framework: `<stack-showcase>`, `<tech-marquee>` and `<stack-cards>`. To advertise another technology, add one entry to `STACKS` in that file, and add the same name to the Technology list in `contact.html`.
+
 ## Before you launch
 
 1. Read `terms.html`, `privacy.html` and `academic-integrity.html`. They are promises you must keep, so have a lawyer check them.
@@ -23,4 +27,4 @@ Upload the folder to any static host, such as GitHub Pages, Netlify or Vercel, a
 
 ## Third-party libraries
 
-Bootstrap (MIT), AOS (MIT) and Font Awesome Free load from CDNs with integrity hashes. If you change a version, update its hash too.
+Bootstrap (MIT) and Font Awesome Free load from CDNs with integrity hashes. If you change a version, update its hash too.

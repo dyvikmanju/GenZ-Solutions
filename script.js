@@ -1,7 +1,7 @@
 /* =================================================================
    GenZ Solutions — script.js
-   Handles: preloader, theme, scroll UI, counters, typing effect,
-   data rendering (projects, tech, gallery, etc.), search + load more,
+   Handles: theme, scroll UI, counters, typing effect,
+   data rendering (projects, gallery, etc.), search + load more,
    lightbox, enquiry form, ripple & FAQ.
    ================================================================= */
 (function () {
@@ -143,20 +143,6 @@
     ["Machine Learning Module", "fa-brain"], ["Recommendation System", "fa-thumbs-up"],
     ["Role Based Access", "fa-users-gear"], ["Dark Theme", "fa-moon"], ["Responsive UI", "fa-mobile-screen"],
     ["Additional Modules", "fa-puzzle-piece"], ["Bug Fixes", "fa-bug-slash"],
-  ];
-
-  // Technologies: [name, icon, brand color]
-  const TECHNOLOGIES = [
-    ["Python", "fa-brands fa-python", "#3776AB"], ["Django", "fa-solid fa-server", "#0C9D58"],
-    ["Java", "fa-brands fa-java", "#EA2D2E"], ["Spring Boot", "fa-solid fa-leaf", "#6DB33F"],
-    ["C#", "fa-solid fa-hashtag", "#9B4F96"], ["ASP.NET Core", "fa-solid fa-server", "#512BD4"],
-    ["Bootstrap", "fa-brands fa-bootstrap", "#7952B3"], ["HTML5", "fa-brands fa-html5", "#E34F26"],
-    ["CSS3", "fa-brands fa-css3-alt", "#1572B6"], ["JavaScript", "fa-brands fa-js", "#F7DF1E"],
-    ["SQLite", "fa-solid fa-database", "#0EA5E9"], ["MySQL", "fa-solid fa-database", "#4479A1"],
-    ["PostgreSQL", "fa-solid fa-database", "#4169E1"], ["SQL Server", "fa-solid fa-database", "#CC2927"],
-    ["Git", "fa-brands fa-git-alt", "#F05032"],
-    ["GitHub", "fa-brands fa-github", "#8b5cf6"], ["REST API", "fa-solid fa-plug", "#6366f1"],
-    ["Chart.js", "fa-solid fa-chart-line", "#FF6384"], ["Font Awesome", "fa-brands fa-font-awesome", "#538DD7"],
   ];
 
   // Gallery dashboards: [title, icon, gradient]
@@ -339,7 +325,7 @@
   // Projects: state for search + load-more
   const projectState = { term: "", visible: 12, step: 12 };
 
-  // Build the 6-step workflow flow diagram (shared: Home + project modal)
+  // Build the 6-step workflow flow diagram for the project modal
   function workflowHTML(compact) {
     return WORKFLOW.map(([label, icon], i) => `
       <div class="flow-step${compact ? " flow-step--sm" : ""}">
@@ -399,10 +385,6 @@
 
   // Render the simpler grids
   function renderGrids() {
-    // Home workflow diagram
-    const wf = $("#workflowDiagram");
-    if (wf) wf.innerHTML = workflowHTML(false);
-
     // Customization chips
     const cz = $("#customizationGrid");
     if (cz) {
@@ -414,17 +396,6 @@
         const iconClass = icon.includes("fa-") && icon.includes(" ") ? icon : `fa-solid ${icon}`;
         col.innerHTML = `<div class="custom-chip"><i class="${iconClass}"></i><span>${label}</span></div>`;
         cz.appendChild(col);
-      });
-    }
-
-    // Technologies
-    const tg = $("#techGrid");
-    if (tg) {
-      TECHNOLOGIES.forEach(([name, icon, color]) => {
-        const card = document.createElement("div");
-        card.className = "tech-card";
-        card.innerHTML = `<i class="${icon}" style="color:${color}"></i><span>${name}</span>`;
-        tg.appendChild(card);
       });
     }
 
@@ -628,6 +599,7 @@
     if (REDUCED) { el.textContent = words[0]; return; }
     let w = 0, c = 0, deleting = false;
     function loop() {
+      if (document.documentElement.hasAttribute("data-motion-off")) { setTimeout(loop, 500); return; }
       const word = words[w];
       el.textContent = word.slice(0, c);
       if (!deleting && c < word.length) { c++; setTimeout(loop, 80); }
@@ -636,90 +608,6 @@
       else { deleting = false; w = (w + 1) % words.length; setTimeout(loop, 250); }
     }
     loop();
-  }
-
-  /* ============================================================ */
-  /* HERO CODE MOCKUP ROTATOR (Django <-> Spring Boot)           */
-  /* ============================================================ */
-  const MOCKUPS = [
-    {
-      file: "views.py \u2014 GenZ",
-      icon: "fa-brands fa-python",
-      label: "Django",
-      sub: "Python \u00b7 Full Stack",
-      code:
-`<span class="c-key">from</span> django.shortcuts <span class="c-key">import</span> render
-<span class="c-key">from</span> .models <span class="c-key">import</span> Project
-
-<span class="c-key">def</span> <span class="c-fn">dashboard</span>(request):
-    projects = Project.objects.<span class="c-fn">all</span>()
-    <span class="c-key">return</span> render(
-        request,
-        <span class="c-str">"dashboard.html"</span>,
-        {<span class="c-str">"projects"</span>: projects},
-    )`
-    },
-    {
-      file: "ProjectController.java \u2014 GenZ",
-      icon: "fa-brands fa-java",
-      label: "Spring Boot",
-      sub: "Java \u00b7 Full Stack",
-      code:
-`<span class="c-key">@RestController</span>
-<span class="c-key">@RequestMapping</span>(<span class="c-str">"/projects"</span>)
-<span class="c-key">public class</span> <span class="c-fn">ProjectController</span> {
-
-    <span class="c-key">@Autowired</span>
-    ProjectRepository repo;
-
-    <span class="c-key">@GetMapping</span>
-    <span class="c-key">public</span> List&lt;Project&gt; <span class="c-fn">all</span>() {
-        <span class="c-key">return</span> repo.<span class="c-fn">findAll</span>();
-    }
-}`
-    },
-    {
-      file: "ProjectsController.cs \u2014 GenZ",
-      icon: "fa-solid fa-hashtag",
-      label: "ASP.NET Core",
-      sub: "C# \u00b7 Full Stack",
-      code:
-`<span class="c-key">[ApiController]</span>
-<span class="c-key">[Route(</span><span class="c-str">"projects"</span><span class="c-key">)]</span>
-<span class="c-key">public class</span> <span class="c-fn">ProjectsController</span> : ControllerBase
-{
-    <span class="c-key">private readonly</span> AppDbContext _db;
-
-    <span class="c-key">[HttpGet]</span>
-    <span class="c-key">public</span> IEnumerable&lt;Project&gt; <span class="c-fn">All</span>() =&gt;
-        _db.Projects.<span class="c-fn">ToList</span>();
-}`
-    }
-  ];
-
-  function initMockupRotator() {
-    const codeEl = $("#mockupCode");
-    if (!codeEl) return;
-    const fileEl = $("#mockupFile");
-    const icon = $("#mockupCardIcon");
-    const label = $("#mockupCardLabel");
-    const sub = $("#mockupCardSub");
-    if (REDUCED) return; // keep the initial Django snippet, no motion
-    codeEl.style.transition = "opacity .3s ease";
-    let i = 0;
-    setInterval(() => {
-      i = (i + 1) % MOCKUPS.length;
-      const m = MOCKUPS[i];
-      codeEl.style.opacity = "0";
-      setTimeout(() => {
-        codeEl.innerHTML = m.code;
-        if (fileEl) fileEl.textContent = m.file;
-        if (icon) icon.className = m.icon;
-        if (label) label.textContent = m.label;
-        if (sub) sub.textContent = m.sub;
-        codeEl.style.opacity = "1";
-      }, 300);
-    }, 4000);
   }
 
   /* ============================================================ */
@@ -791,6 +679,12 @@
   /* ============================================================ */
   function initForms() {
     const form = $("#quoteForm");
+    // Links such as contact.html?tech=Python%20Django preselect the technology
+    const tech = new URLSearchParams(location.search).get("tech");
+    if (form && tech) {
+      const option = Array.from($("#technology").options).find((o) => o.value === tech);
+      if (option) option.selected = true;
+    }
     form?.addEventListener("submit", (e) => {
       e.preventDefault();
       let ok = true;
@@ -852,22 +746,25 @@
   }
 
   /* ============================================================ */
-  /* PRELOADER                                                    */
+  /* SCROLL REVEAL (elements with data-aos)                       */
   /* ============================================================ */
-  function hidePreloader() {
-    const pre = $("#preloader");
-    if (!pre || pre.classList.contains("is-done")) return;
-    pre.classList.add("is-done");
-    setTimeout(() => pre.remove(), 700);
-  }
-
-  /* ============================================================ */
-  /* SCROLL ANIMATIONS (AOS)                                      */
-  /* ============================================================ */
-  function initAnimations() {
-    if (window.AOS) {
-      AOS.init({ duration: 800, easing: "ease-out-cubic", once: true, offset: 80, disable: REDUCED });
-    }
+  function initReveal() {
+    if (REDUCED) return;
+    const below = $$("[data-aos]").filter((el) => el.getBoundingClientRect().top > window.innerHeight);
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(({ isIntersecting, target }) => {
+        if (!isIntersecting) return;
+        io.unobserve(target);
+        target.classList.add("is-in");
+        // Clear up afterwards so the element's own hover transitions work normally
+        setTimeout(() => target.classList.remove("reveal", "is-in"), 700 + (+target.dataset.aosDelay || 0));
+      });
+    }, { rootMargin: "0px 0px -40px 0px" });
+    below.forEach((el) => {
+      el.style.setProperty("--reveal-delay", `${el.dataset.aosDelay || 0}ms`);
+      el.classList.add("reveal");
+      io.observe(el);
+    });
   }
 
   /* ============================================================ */
@@ -1124,6 +1021,7 @@
     el.textContent = QUOTES[0];
     if (REDUCED) return;
     setInterval(() => {
+      if (document.documentElement.hasAttribute("data-motion-off")) return;
       i = (i + 1) % QUOTES.length;
       el.style.opacity = "0";
       setTimeout(() => { el.textContent = QUOTES[i]; el.style.opacity = "1"; }, 350);
@@ -1155,14 +1053,11 @@
     bindRipples();
     initDelegation();
     initTyping();
-    initMockupRotator();
     initCounters();
     initScrollUI();
     initAnnounce();
     initForms();
-    initAnimations();
-    // Don't let a slow font or CDN keep the page covered
-    setTimeout(hidePreloader, 1200);
+    initReveal();
   }
 
   // Render as soon as DOM is parsed so content is ready
@@ -1171,7 +1066,4 @@
   } else {
     init();
   }
-
-  // Hide preloader once everything (images/fonts) has loaded
-  window.addEventListener("load", () => setTimeout(hidePreloader, 350));
 })();

@@ -6,13 +6,11 @@
      2.  Base / reset / typography
      3.  Background glows + grid
      4.  Buttons (gradient / glass / ripple)
-     5.  Preloader
      6.  Scroll progress + navbar
      7.  Hero
      8.  Section scaffolding (heads, eyebrow, gradient text)
      9.  Projects grid
      10. Customization
-     11. Technologies
      12. Gallery + lightbox
      13. Delivery kit
      14. Packages / pricing
@@ -130,10 +128,14 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Slide-in animations start off-screen; keep them from widening the page */
+/* Hold space for the header until script.js adds it, so the page does not jump */
+body:not(:has(#siteHeader)) { padding-top: 134px; }
+@media (max-width: 575.98px) { body:not(:has(#siteHeader)) { padding-top: 184px; } }
+
+/* Card grid gutters are wider than small screens */
 main { overflow-x: clip; }
 
-h1, h2, h3, h4, h5 { font-family: var(--font-display); font-weight: 700; line-height: 1.15; }
+h1, h2, h3, h4, h5 { text-wrap: balance; font-family: var(--font-display); font-weight: 700; line-height: 1.15; }
 
 a { text-decoration: none; color: inherit; transition: color .25s ease; }
 
@@ -194,20 +196,6 @@ img { max-width: 100%; display: block; }
   background: rgba(255, 255, 255, .5); animation: ripple .65s linear; pointer-events: none;
 }
 @keyframes ripple { to { transform: scale(4); opacity: 0; } }
-
-/* ============================================================== */
-/* 5. PRELOADER                                                   */
-/* ============================================================== */
-.preloader { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: var(--bg); transition: opacity .6s ease, visibility .6s ease; }
-.preloader.is-done { pointer-events: none; opacity: 0; visibility: hidden; }
-.preloader__inner { text-align: center; }
-.preloader__logo { width: 76px; height: 76px; margin: 0 auto 1.2rem; border-radius: 22px; display: grid; place-items: center; font-size: 2rem; color: #fff; background: var(--grad-main); box-shadow: var(--shadow-glow); animation: pulseLogo 1.4s ease-in-out infinite; }
-@keyframes pulseLogo { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
-.preloader__bar { width: 200px; height: 5px; border-radius: 10px; background: var(--surface-2); overflow: hidden; margin: 0 auto; }
-.preloader__bar span { display: block; height: 100%; width: 40%; background: var(--grad-main); border-radius: 10px; animation: loadBar 1.1s ease-in-out infinite; }
-@keyframes loadBar { 0% { transform: translateX(-120%); } 100% { transform: translateX(360%); } }
-.preloader__text { margin-top: 1rem; font-family: var(--font-display); font-weight: 700; letter-spacing: .04em; color: var(--text); }
-.preloader__text span { color: var(--purple); }
 
 /* ============================================================== */
 /* 6. SCROLL PROGRESS + NAVBAR                                    */
@@ -273,27 +261,6 @@ img { max-width: 100%; display: block; }
 .stat__num { display: block; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.4rem, 3vw, 2rem); background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .stat__label { font-size: .8rem; color: var(--text-mute); font-weight: 500; }
 
-/* Hero visual / mockup */
-.hero__visual { position: relative; padding: 1rem; }
-.mockup { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); transform: perspective(1200px) rotateY(-8deg) rotateX(4deg); transition: transform .5s ease; }
-.hero__visual:hover .mockup { transform: perspective(1200px) rotateY(-3deg) rotateX(1deg); }
-.mockup__bar { display: flex; align-items: center; gap: .5rem; padding: .8rem 1rem; border-bottom: 1px solid var(--border); }
-.dot { width: 12px; height: 12px; border-radius: 50%; }
-.dot--red { background: #ff5f57; } .dot--amber { background: #febc2e; } .dot--green { background: #28c840; }
-.mockup__file { margin-left: .6rem; font-size: .78rem; color: var(--text-mute); font-family: var(--font-mono); }
-.mockup__code { margin: 0; padding: 1.3rem 1.5rem; font-family: var(--font-mono); font-size: .82rem; line-height: 1.85; min-height: 21rem; color: var(--text-soft); overflow-x: auto; }
-.c-key { color: #c084fc; } .c-fn { color: #60a5fa; } .c-str { color: #34d399; }
-
-/* Floating cards */
-.float-card { position: absolute; display: flex; align-items: center; gap: .7rem; padding: .8rem 1.1rem; border-radius: 16px; box-shadow: var(--shadow); animation: floaty 5s ease-in-out infinite; }
-.float-card i { font-size: 1.4rem; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 11px; background: var(--grad-soft); color: var(--purple); }
-.float-card strong { display: block; font-family: var(--font-display); font-size: .92rem; color: var(--text); }
-.float-card small { color: var(--text-mute); font-size: .76rem; }
-.float-card--1 { top: 4%; left: -6%; animation-delay: 0s; }
-.float-card--2 { top: 42%; right: -8%; animation-delay: -1.6s; }
-.float-card--3 { bottom: 2%; left: 6%; animation-delay: -3.2s; }
-@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
-
 /* ============================================================== */
 /* 8. SECTION SCAFFOLDING                                         */
 /* ============================================================== */
@@ -344,16 +311,6 @@ img { max-width: 100%; display: block; }
 .custom-note { display: flex; align-items: center; gap: 1rem; max-width: 720px; margin: 2.6rem auto 0; padding: 1.2rem 1.6rem; border-radius: var(--radius); }
 .custom-note i { font-size: 1.8rem; color: #22c55e; }
 .custom-note p { margin: 0; color: var(--text-soft); }
-
-/* ============================================================== */
-/* 11. TECHNOLOGIES                                               */
-/* ============================================================== */
-.tech-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1.1rem; }
-.tech-card { text-align: center; padding: 1.8rem 1rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); transition: transform .35s ease, box-shadow .35s ease; }
-.tech-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: var(--shadow); }
-.tech-card i { font-size: 2.6rem; margin-bottom: .7rem; transition: transform .4s ease; }
-.tech-card:hover i { transform: rotateY(360deg); }
-.tech-card span { display: block; font-family: var(--font-display); font-weight: 600; font-size: .92rem; }
 
 /* ============================================================== */
 /* 12. GALLERY + LIGHTBOX                                         */
@@ -581,8 +538,6 @@ img { max-width: 100%; display: block; }
   .hero__subtitle { margin-inline: auto; }
   .hero__cta { justify-content: center; }
   .hero__stats { margin-inline: auto; }
-  .hero__visual { margin-top: 3rem; }
-  .float-card--1 { left: 0; } .float-card--2 { right: 0; }
   .section { padding: 4.5rem 0; }
 }
 
@@ -592,15 +547,12 @@ img { max-width: 100%; display: block; }
   .section__head { margin-bottom: 2.4rem; }
   .price-card, .quote-form { padding: 1.6rem; }
   .delivery-item:hover, .tl-card:hover { transform: none; }
-  .mockup { transform: none; }
-  .float-card { display: none; }
   .back-to-top { right: 1rem; bottom: 1rem; }
 }
 
 /* Accessibility: respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
-  .mockup { transform: none; }
 }
 
 /* Keyboard focus visibility */
