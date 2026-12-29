@@ -1,0 +1,11 @@
+name = "genz-solutions"
+pages_build_output_dir = "."
+compatibility_date = "2026-06-01"
+
+[vars]
+NOTIFY_EMAIL = "dyvikmanju5@gmail.com"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "genz-enquiries"
+database_id = "7fff1c42-301a-45e2-8d15-be7cc56a2688"

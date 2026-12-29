@@ -685,10 +685,10 @@
       const option = Array.from($("#technology").options).find((o) => o.value === tech);
       if (option) option.selected = true;
     }
-    form?.addEventListener("submit", (e) => {
+    form?.addEventListener("submit", async (e) => {
       e.preventDefault();
       let ok = true;
-      ["#fullName", "#email", "#description", "#consent"].forEach((sel) => {
+      ["#fullName", "#email", "#phone", "#description", "#consent"].forEach((sel) => {
         const f = $(sel);
         const valid = f.checkValidity();
         f.classList.toggle("is-invalid", !valid);
@@ -702,8 +702,42 @@
         .filter((f) => f.value.trim())
         .map((f) => `${f.dataset.label}: ${f.value.trim()}`)
         .join("\n");
-      window.open(`${WHATSAPP_LINK}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
-      status.textContent = "WhatsApp should now be open with your details filled in. Press send there to reach us.";
+      const button = $("[type=submit]", form);
+      button.disabled = true;
+      status.textContent = "Sending…";
+
+      let sent = false;
+      let error = "We could not send your enquiry.";
+      try {
+        const res = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: $("#fullName").value,
+            email: $("#email").value,
+            phone: $("#phone").value,
+            audience: $("#audienceType").value,
+            plan: $("#plan").value,
+            technology: $("#technology").value,
+            startDate: $("#startDate").value,
+            details: $("#description").value,
+            consent: $("#consent").checked,
+            website: $("#website").value,
+          }),
+        });
+        sent = res.ok;
+        if (!sent) error = (await res.json()).error || error;
+      } catch { /* offline or a non-JSON error page: keep the default message */ }
+
+      const link = document.createElement("a");
+      link.href = `${WHATSAPP_LINK}?text=${encodeURIComponent(message)}`;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = sent ? "Also message us on WhatsApp" : "Send it on WhatsApp instead";
+      status.textContent = sent ? "Thank you! We received your enquiry and will contact you soon. " : `${error} `;
+      status.append(link);
+      if (sent) form.reset();
+      button.disabled = false;
     });
   }
 

@@ -27,6 +27,17 @@ The site is live on Cloudflare Pages: https://genz-solutions.pages.dev
 
 Publish only the web files (not this README or `ownership.txt`). `_headers` sets the security headers on Cloudflare.
 
+## Enquiries
+
+The contact form posts to `functions/api/contact.js`, which saves each enquiry in the Cloudflare D1 database `genz-enquiries` (tables in `schema.sql`) and emails it to `NOTIFY_EMAIL` (in `wrangler.toml`) through Resend. The API key is the Cloudflare secret `RESEND_API_KEY`; never commit it.
+
+```
+wrangler pages secret put RESEND_API_KEY --project-name genz-solutions
+wrangler d1 execute genz-enquiries --remote --command "SELECT * FROM enquiries ORDER BY id DESC LIMIT 20"
+```
+
+Redeploy after changing a secret. To test locally, run `wrangler d1 execute genz-enquiries --local --file schema.sql`, then `wrangler pages dev`.
+
 ## Third-party libraries
 
 Bootstrap (MIT) and Font Awesome Free load from CDNs with integrity hashes. If you change a version, update its hash too.

@@ -64,9 +64,14 @@
                   <div class="invalid-feedback">Please enter your name.</div>
                 </div>
                 <div class="col-md-6">
-                  <label class="form-label" for="email">Email (optional)</label>
-                  <input type="email" class="form-control" id="email" data-label="Email" autocomplete="email" maxlength="120" placeholder="you@example.com" />
+                  <label class="form-label" for="email">Email</label>
+                  <input type="email" class="form-control" id="email" data-label="Email" autocomplete="email" maxlength="120" placeholder="you@example.com" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" required />
                   <div class="invalid-feedback">Please enter a valid email.</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="phone">Phone number</label>
+                  <input type="tel" class="form-control" id="phone" data-label="Phone" autocomplete="tel" maxlength="20" placeholder="+91 98765 43210" pattern="\+?(?:[ \(\)\-]*[0-9]){10,15}[ \(\)\-]*" required />
+                  <div class="invalid-feedback">Please enter a valid phone number (at least 10 digits).</div>
                 </div>
                 <div class="col-md-6">
                   <label class="form-label" for="audienceType">I am a</label>
@@ -119,9 +124,14 @@
                   </div>
                 </div>
 
+                <!-- Honeypot: hidden from people, filled in by bots -->
+                <div class="d-none" aria-hidden="true">
+                  <input type="text" id="website" tabindex="-1" autocomplete="off" />
+                </div>
+
                 <div class="col-12 text-center mt-2">
                   <button type="submit" class="btn btn-gradient btn-lg btn-ripple">
-                    <i class="fa-brands fa-whatsapp me-2"></i>Continue on WhatsApp
+                    <i class="fa-solid fa-paper-plane me-2"></i>Send Enquiry
                   </button>
                 </div>
               </div>
