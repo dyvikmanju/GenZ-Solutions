@@ -36,7 +36,14 @@ wrangler pages secret put RESEND_API_KEY --project-name genz-solutions
 wrangler d1 execute genz-enquiries --remote --command "SELECT * FROM enquiries ORDER BY id DESC LIMIT 20"
 ```
 
-Redeploy after changing a secret. To test locally, run `wrangler d1 execute genz-enquiries --local --file schema.sql`, then `wrangler pages dev`.
+Customers get a confirmation from `NOTIFY_EMAIL` through Gmail SMTP (`functions/_lib/gmail.js`). It needs the secret `GMAIL_APP_PASSWORD`, a Google app password; without it no confirmation is sent.
+
+Redeploy after changing a secret. To test locally:
+
+```
+wrangler d1 execute genz-enquiries --local --file schema.sql
+wrangler pages dev . --d1 DB=7fff1c42-301a-45e2-8d15-be7cc56a2688 --binding NOTIFY_EMAIL=you@example.com
+```
 
 ## Third-party libraries
 

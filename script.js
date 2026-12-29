@@ -685,6 +685,11 @@
       const option = Array.from($("#technology").options).find((o) => o.value === tech);
       if (option) option.selected = true;
     }
+    const plan = new URLSearchParams(location.search).get("plan");
+    if (form && plan) {
+      const option = Array.from($("#plan").options).find((o) => o.value.startsWith(plan));
+      if (option) option.selected = true;
+    }
     form?.addEventListener("submit", async (e) => {
       e.preventDefault();
       let ok = true;
@@ -707,7 +712,8 @@
       status.textContent = "Sending…";
 
       let sent = false;
-      let error = "We could not send your enquiry.";
+      let error = "We could not send your order request.";
+      let order = {};
       try {
         const res = await fetch("/api/contact", {
           method: "POST",
@@ -726,7 +732,9 @@
           }),
         });
         sent = res.ok;
-        if (!sent) error = (await res.json()).error || error;
+        const result = await res.json();
+        if (sent) order = result;
+        else error = result.error || error;
       } catch { /* offline or a non-JSON error page: keep the default message */ }
 
       const link = document.createElement("a");
@@ -734,7 +742,10 @@
       link.target = "_blank";
       link.rel = "noopener";
       link.textContent = sent ? "Also message us on WhatsApp" : "Send it on WhatsApp instead";
-      status.textContent = sent ? "Thank you! We received your enquiry and will contact you soon. " : `${error} `;
+      const emailNote = order.confirmation ? "We are emailing you a confirmation (check spam too). " : "";
+      status.textContent = sent
+        ? `Thank you! Order request ${order.reference || ""} received. Our team will review it and contact you. ${emailNote}`
+        : `${error} `;
       status.append(link);
       if (sent) form.reset();
       button.disabled = false;
@@ -867,7 +878,7 @@
                   <i class="fa-solid fa-sun theme-toggle__sun"></i>
                   <i class="fa-solid fa-moon theme-toggle__moon"></i>
                 </button>
-                <a href="contact.html" class="btn btn-gradient btn-ripple">Get a Quote</a>
+                <a href="contact.html" class="btn btn-gradient btn-ripple">Order Now</a>
               </div>
             </div>
           </nav>
@@ -901,7 +912,7 @@
               <div class="col-6 col-lg-2">
                 <h5 class="footer__title">Services</h5>
                 <ul class="footer__links">
-                  <li><a href="contact.html">Get a Quote</a></li>
+                  <li><a href="contact.html">Place an Order</a></li>
                   <li><a href="projects.html#gallery">Design Concepts</a></li>
                   <li><a href="packages.html#deploy">Deployment</a></li>
                   <li><a href="assistance.html">1-on-1 Support</a></li>

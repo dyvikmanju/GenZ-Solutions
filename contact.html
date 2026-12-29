@@ -11,11 +11,11 @@
   <meta name="author" content="GenZ Solutions" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Contact &amp; Get a Quote | GenZ Solutions" />
-  <meta property="og:description" content="Ask about full-stack mentoring or request a website quote." />
+  <meta property="og:title" content="Place Your Order | GenZ Solutions" />
+  <meta property="og:description" content="Order a website or web app, or request full-stack mentoring." />
   <meta property="og:site_name" content="GenZ Solutions" />
 
-  <title>Contact &amp; Get a Quote | GenZ Solutions</title>
+  <title>Place Your Order | GenZ Solutions</title>
 
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
 
@@ -43,11 +43,35 @@
     <section class="page-hero">
       <div class="container">
         <span class="page-hero__eyebrow" data-aos="fade-up"><i class="fa-solid fa-paper-plane"></i> Get Started</span>
-        <h1 data-aos="fade-up" data-aos-delay="60">Contact &amp; <span class="gradient-text">Get a Quote</span></h1>
+        <h1 data-aos="fade-up" data-aos-delay="60">Place Your <span class="gradient-text">Order</span></h1>
         <p data-aos="fade-up" data-aos-delay="120">
-          Tell us what you want to learn or the website you need. We'll reply with a clear scope and
-          price, with no obligation.
+          Send us your project or learning request. Our team will review it and contact you with a
+          clear scope and price.
         </p>
+      </div>
+    </section>
+
+    <!-- How to order -->
+    <section class="section pt-0" id="howToOrder">
+      <div class="container">
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-node">1</div>
+            <div class="tl-card"><h4>Fill in the order form</h4><p>Add your contact details, plan and project description.</p></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-node">2</div>
+            <div class="tl-card"><h4>Confirm your order</h4><p>Press Confirm Order and note your reference number.</p></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-node">3</div>
+            <div class="tl-card"><h4>We review it</h4><p>Our team reads your requirements and contacts you.</p></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-node">4</div>
+            <div class="tl-card"><h4>Agree and start</h4><p>We agree the scope and price in writing, then begin.</p></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -107,9 +131,10 @@
                   <input type="date" class="form-control" id="startDate" data-label="Preferred start date" />
                 </div>
                 <div class="col-12">
-                  <label class="form-label" for="description">What do you want to learn or build?</label>
-                  <textarea class="form-control" id="description" data-label="Details" rows="4" maxlength="1200" required></textarea>
-                  <div class="invalid-feedback">Please tell us what you need.</div>
+                  <label class="form-label" for="description">Give us the build details of your project, with a description</label>
+                  <textarea class="form-control" id="description" data-label="Project details" rows="6" maxlength="3000" required
+                    placeholder="What is the project for? Which pages and features do you need? Any design ideas or example websites? Your budget and deadline? (Learners: tell us what you want to learn.)"></textarea>
+                  <div class="invalid-feedback">Please describe your project.</div>
                 </div>
 
                 <div class="col-12">
@@ -117,7 +142,7 @@
                     <input class="form-check-input" type="checkbox" id="consent" required />
                     <label class="form-check-label" for="consent">
                       I am 18 or older. I am not asking for assessed work to be completed for me. I agree to the
-                      <a href="terms.html">Terms</a> and to my details being used to answer this enquiry, as described in the
+                      <a href="terms.html">Terms</a> and to my details being used to review and respond to this order request, as described in the
                       <a href="privacy.html">Privacy Policy</a>.
                     </label>
                     <div class="invalid-feedback">Please confirm this to continue.</div>
@@ -131,8 +156,9 @@
 
                 <div class="col-12 text-center mt-2">
                   <button type="submit" class="btn btn-gradient btn-lg btn-ripple">
-                    <i class="fa-solid fa-paper-plane me-2"></i>Send Enquiry
+                    <i class="fa-solid fa-circle-check me-2"></i>Confirm Order
                   </button>
+                  <p class="form-label mt-3 mb-0">No payment is taken now. We agree the scope and price with you in writing first.</p>
                 </div>
               </div>
 

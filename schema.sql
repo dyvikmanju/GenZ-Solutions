@@ -11,6 +11,7 @@ CREATE TABLE IF NOT EXISTS enquiries (
   details TEXT NOT NULL,
   ip_hash TEXT,
   emailed INTEGER NOT NULL DEFAULT 0,
+  confirmed INTEGER NOT NULL DEFAULT 0,
   status TEXT NOT NULL DEFAULT 'new'
 );
 CREATE INDEX IF NOT EXISTS idx_enquiries_created ON enquiries (created_at);
