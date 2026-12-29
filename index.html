@@ -5,19 +5,21 @@
   <!-- META & SEO                                                    -->
   <!-- ============================================================= -->
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0b1020" />
-  <meta name="description" content="GenZ Solutions builds custom Python Django, Java Spring Boot and ASP.NET Core full stack CRUD applications for engineering students — modern responsive UI, complete source code, documentation and customization support." />
-  <meta name="keywords" content="Python Django projects, Java Spring Boot projects, ASP.NET Core projects, final year project, CRUD application, student projects, full stack, source code, college project" />
+  <meta name="description" content="GenZ Solutions teaches students and beginners full-stack development with 1-on-1 mentoring, and builds websites for IT professionals and businesses using Django, Spring Boot and ASP.NET Core." />
+  <meta name="keywords" content="learn full stack development, Django mentoring, Spring Boot mentoring, ASP.NET Core mentoring, website development India, portfolio website" />
   <meta name="author" content="GenZ Solutions" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="GenZ Solutions | Custom Django, Spring Boot &amp; ASP.NET Core Projects" />
-  <meta property="og:description" content="We build modern Python Django, Java Spring Boot and ASP.NET Core CRUD applications with responsive UI, source code, documentation and customization support." />
+  <meta property="og:title" content="GenZ Solutions | Learn Full-Stack Development &amp; Get Websites Built" />
+  <meta property="og:description" content="1-on-1 full-stack mentoring for learners, and websites for IT professionals and businesses." />
   <meta property="og:site_name" content="GenZ Solutions" />
 
-  <title>GenZ Solutions | Custom Django, Spring Boot &amp; ASP.NET Core Projects</title>
+  <title>GenZ Solutions | Learn Full-Stack Development &amp; Get Websites Built</title>
 
   <!-- ============================================================= -->
   <!-- FAVICON (inline SVG)                                          -->
@@ -29,43 +31,31 @@
   <!-- ============================================================= -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
 
   <!-- ============================================================= -->
   <!-- ICONS — Font Awesome 6                                        -->
   <!-- ============================================================= -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous" />
 
   <!-- ============================================================= -->
   <!-- BOOTSTRAP 5 — CSS                                             -->
   <!-- ============================================================= -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-
-  <!-- ============================================================= -->
-  <!-- AOS — Animate On Scroll                                       -->
-  <!-- ============================================================= -->
-  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" rel="stylesheet" />
 
   <!-- ============================================================= -->
   <!-- CUSTOM STYLES                                                 -->
   <!-- ============================================================= -->
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="components.css" />
+
+  <!-- Deferred, in this order, so the page is usable before Bootstrap arrives -->
+  <script src="components.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
 </head>
 
 <body data-page="home">
-
-  <!-- ============================================================= -->
-  <!-- PRELOADER / LOADING ANIMATION                                 -->
-  <!-- ============================================================= -->
-  <div id="preloader" class="preloader" aria-hidden="true">
-    <div class="preloader__inner">
-      <div class="preloader__logo">
-        <i class="fa-solid fa-bolt"></i>
-      </div>
-      <div class="preloader__bar"><span></span></div>
-      <p class="preloader__text">GenZ<span>Solutions</span></p>
-    </div>
-  </div>
 
   <!-- Shared chrome (scroll bar, background, navbar, footer) is injected by script.js -->
   <main>
@@ -81,33 +71,32 @@
         <!-- Left: copy -->
         <div class="col-lg-6">
           <span class="hero__badge" data-aos="fade-up">
-            <span class="pulse-dot"></span> Trusted by 500+ engineering students
+            <span class="pulse-dot"></span> Full-stack mentoring &amp; web development
           </span>
 
           <h1 class="hero__title" data-aos="fade-up" data-aos-delay="60">
-            Build <span class="gradient-text">Full-Stack Projects</span>
+            Learn&nbsp;It. Build&nbsp;It. <span class="gradient-text">Launch&nbsp;It.</span>
           </h1>
 
           <!-- Typing effect line -->
           <p class="hero__typing" data-aos="fade-up" data-aos-delay="120">
-            <span class="hero__typing-prefix">We build&nbsp;</span>
+            <span class="hero__typing-prefix">Learn &amp; build&nbsp;</span>
             <span id="typedText" class="typed"></span>
             <span class="type-cursor">|</span>
           </p>
 
           <p class="hero__subtitle" data-aos="fade-up" data-aos-delay="180">
-            I'm a software engineer who helps students build real full-stack projects in
-            Python Django, Java Spring Boot or ASP.NET Core — you get the working app, we set it up and
-            stay till it runs on your own system, then we teach you the full workflow so you can
-            run, explain and defend it yourself at your viva.
+            Students and beginners learn full-stack development by building real apps with a mentor.
+            IT professionals and businesses get websites and web apps built to their brief. We work with
+            Python Django, Java Spring Boot and ASP.NET Core.
           </p>
 
           <div class="hero__cta" data-aos="fade-up" data-aos-delay="240">
             <a href="projects.html" class="btn btn-gradient btn-lg btn-ripple">
-              <i class="fa-solid fa-rocket me-2"></i>Explore Projects
+              <i class="fa-solid fa-rocket me-2"></i>Explore Project Ideas
             </a>
             <a href="contact.html" class="btn btn-glass btn-lg btn-ripple">
-              <i class="fa-solid fa-wand-magic-sparkles me-2"></i>Request Custom Project
+              <i class="fa-solid fa-wand-magic-sparkles me-2"></i>Get a Quote
             </a>
           </div>
 
@@ -115,78 +104,35 @@
           <div class="hero__stats" data-aos="fade-up" data-aos-delay="300">
             <div class="stat">
               <span class="stat__num" data-count="100" data-suffix="+">0</span>
-              <span class="stat__label">Projects</span>
+              <span class="stat__label">Project Ideas</span>
             </div>
             <div class="stat">
-              <span class="stat__num" data-count="500" data-suffix="+">0</span>
-              <span class="stat__label">Students</span>
+              <span class="stat__num" data-count="3" data-suffix="">0</span>
+              <span class="stat__label">Backend Stacks</span>
             </div>
             <div class="stat">
-              <span class="stat__num" data-count="100" data-suffix="%">0</span>
-              <span class="stat__label">Customization</span>
+              <span class="stat__num" data-count="1" data-suffix=":1">0</span>
+              <span class="stat__label">Live Mentoring</span>
             </div>
             <div class="stat">
-              <span class="stat__num" data-count="24" data-suffix="h">0</span>
-              <span class="stat__label">Fast Delivery</span>
+              <span class="stat__num" data-count="6" data-suffix="">0</span>
+              <span class="stat__label">Deployment Options</span>
             </div>
           </div>
         </div>
 
-        <!-- Right: animated illustration + floating cards -->
+        <!-- Right: interactive stack showcase -->
         <div class="col-lg-6">
-          <div class="hero__visual" data-aos="zoom-in" data-aos-delay="200">
-
-            <!-- Faux code editor / dashboard mockup -->
-            <div class="mockup glass">
-              <div class="mockup__bar">
-                <span class="dot dot--red"></span>
-                <span class="dot dot--amber"></span>
-                <span class="dot dot--green"></span>
-                <span class="mockup__file" id="mockupFile">views.py — GenZ</span>
-              </div>
-              <pre class="mockup__code"><code id="mockupCode"><span class="c-key">from</span> django.shortcuts <span class="c-key">import</span> render
-<span class="c-key">from</span> .models <span class="c-key">import</span> Project
-
-<span class="c-key">def</span> <span class="c-fn">dashboard</span>(request):
-    projects = Project.objects.<span class="c-fn">all</span>()
-    <span class="c-key">return</span> render(
-        request,
-        <span class="c-str">"dashboard.html"</span>,
-        {<span class="c-str">"projects"</span>: projects},
-    )</code></pre>
-            </div>
-
-            <!-- Floating glass cards -->
-            <div class="float-card float-card--1 glass">
-              <i class="fa-brands fa-python" id="mockupCardIcon"></i>
-              <div>
-                <strong id="mockupCardLabel">Django</strong>
-                <small id="mockupCardSub">Python · Full Stack</small>
-              </div>
-            </div>
-
-            <div class="float-card float-card--2 glass">
-              <i class="fa-solid fa-database"></i>
-              <div>
-                <strong>CRUD Ready</strong>
-                <small>SQLite · MySQL</small>
-              </div>
-            </div>
-
-            <div class="float-card float-card--3 glass">
-              <i class="fa-solid fa-bolt-lightning"></i>
-              <div>
-                <strong>24h Delivery</strong>
-                <small>Source + Docs</small>
-              </div>
-            </div>
-
-          </div>
+          <stack-showcase>
+            <p>We build with Python Django, Java Spring Boot, ASP.NET Core, and HTML, CSS and JavaScript.</p>
+          </stack-showcase>
         </div>
 
       </div>
     </div>
   </header>
+
+  <tech-marquee></tech-marquee>
 
   <!-- ============================================================= -->
   <!-- WHAT WE DO  (simple, visual, diagram-first)                   -->
@@ -195,13 +141,30 @@
     <div class="container">
       <div class="section__head text-center" data-aos="fade-up">
         <span class="eyebrow">What We Do</span>
-        <h2 class="section__title">We Help You <span class="gradient-text">Build It Yourself</span></h2>
+        <h2 class="section__title">Teaching &amp; <span class="gradient-text">Web Development</span></h2>
         <p class="section__lead">
-          We guide engineering students through building complete full-stack projects —
-          a working Python Django, Java Spring Boot or ASP.NET Core app. We set it up and stay till it
-          runs on your own system, teach you how every part works, and hand over the PPT &amp; docs
-          to present it with confidence.
+          Two services: hands-on mentoring for people learning full-stack development, and
+          website development for professionals who need something built.
         </p>
+      </div>
+
+      <div class="row g-4 mb-5" id="audience">
+        <div class="col-md-6" data-aos="fade-up">
+          <div class="why-card">
+            <div class="why-card__icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <h3 class="h5">Students &amp; Beginners</h3>
+            <p>Learn frontend, backend, databases and deployment by building an app yourself. We explain, guide and
+              review your code. We do not complete assignments or assessed projects.</p>
+          </div>
+        </div>
+        <div class="col-md-6" data-aos="fade-up" data-aos-delay="80">
+          <div class="why-card">
+            <div class="why-card__icon"><i class="fa-solid fa-briefcase"></i></div>
+            <h3 class="h5">IT Professionals &amp; Businesses</h3>
+            <p>Get a portfolio, business website or web app built and deployed to a written brief. We also teach you
+              how it was made, so you can run and change it yourself.</p>
+          </div>
+        </div>
       </div>
 
       <!-- Tech stack flow -->
@@ -224,12 +187,6 @@
           <small>SQL</small>
         </div>
       </div>
-
-      <!-- 6-step workflow diagram -->
-      <div class="flow-subhead text-center" data-aos="fade-up">
-        <span class="eyebrow"><i class="fa-solid fa-route me-2"></i>Our Simple 6-Step Workflow</span>
-      </div>
-      <div class="flow-diagram" id="workflowDiagram" data-aos="fade-up"></div>
     </div>
   </section>
 
@@ -240,7 +197,7 @@
     <div class="container">
       <div class="quote-banner glass" data-aos="zoom-in">
         <div class="quote-banner__icon"><i class="fa-solid fa-quote-left"></i></div>
-        <p id="quoteRotator">Don't just submit a project — demo something you're genuinely proud of.</p>
+        <p id="quoteRotator">Don't just finish a project — understand every line of it.</p>
       </div>
     </div>
   </section>
@@ -251,12 +208,12 @@
   <section class="section" id="technologies">
     <div class="container">
       <div class="section__head text-center" data-aos="fade-up">
-        <span class="eyebrow">Modern Stack</span>
-        <h2 class="section__title">Technologies <span class="gradient-text">We Use</span></h2>
-        <p class="section__lead">Industry-standard tools that make your project robust, scalable and impressive.</p>
+        <span class="eyebrow">Choose Your Stack</span>
+        <h2 class="section__title">Learn It or Get It <span class="gradient-text">Built</span></h2>
+        <p class="section__lead">Pick the technology you want to learn, or the one your website needs.</p>
       </div>
 
-      <div class="tech-grid" id="techGrid"></div>
+      <stack-cards></stack-cards>
     </div>
   </section>
 
@@ -271,7 +228,7 @@
       <div class="section__head text-center" data-aos="fade-up">
         <span class="eyebrow">Our Promise</span>
         <h2 class="section__title">Why <span class="gradient-text">Choose Us</span></h2>
-        <p class="section__lead">Hundreds of students trust GenZ for projects that actually impress.</p>
+        <p class="section__lead">Practical teaching, clear pricing and honest work.</p>
       </div>
 
       <div class="row g-4" id="whyGrid"></div>
@@ -286,7 +243,7 @@
       <div class="section__head text-center" data-aos="fade-up">
         <span class="eyebrow">How It Works</span>
         <h2 class="section__title">Our <span class="gradient-text">Work Process</span></h2>
-        <p class="section__lead">From idea to viva — a smooth, transparent journey in six steps.</p>
+        <p class="section__lead">From first message to launch, in six clear steps.</p>
       </div>
 
       <div class="timeline" id="processTimeline"></div>
@@ -300,10 +257,9 @@
     <div class="container">
       <div class="section__head text-center" data-aos="fade-up">
         <span class="eyebrow">Go Live</span>
-        <h2 class="section__title">Deploy &amp; <span class="gradient-text">Flex Your Project</span></h2>
+        <h2 class="section__title">Put Your App <span class="gradient-text">Online</span></h2>
         <p class="section__lead">
-          Get a real, shareable link you can drop on LinkedIn, your resume and the group chat —
-          hosted on popular student-friendly platforms.
+          Learn how to deploy your own app, or have us deploy your website for you.
         </p>
       </div>
 
@@ -322,43 +278,7 @@
     </div>
   </section>
 
-  <!-- ============================================================= -->
-  <!-- TESTIMONIALS CAROUSEL                                         -->
-  <!-- ============================================================= -->
-  <section class="section" id="testimonials">
-    <div class="container">
-      <div class="section__head text-center" data-aos="fade-up">
-        <span class="eyebrow">Loved By Students</span>
-        <h2 class="section__title">What Students <span class="gradient-text">Say</span></h2>
-      </div>
+  </main>
 
-      <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
-        <div class="carousel-inner" id="testimonialInner"></div>
-
-        <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
-          <span class="carousel-arrow"><i class="fa-solid fa-chevron-left"></i></span>
-          <span class="visually-hidden">Previous</span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
-          <span class="carousel-arrow"><i class="fa-solid fa-chevron-right"></i></span>
-          <span class="visually-hidden">Next</span>
-        </button>
-
-        <div class="carousel-indicators" id="testimonialDots"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================= -->
-  <!-- SCRIPTS                                                       -->
-  <!-- ============================================================= -->
-  <!-- Bootstrap 5 bundle -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <!-- AOS -->
-  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-  <!-- ScrollReveal -->
-  <script src="https://cdn.jsdelivr.net/npm/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
-  <!-- Custom JS -->
-  <script src="script.js"></script>
 </body>
 </html>

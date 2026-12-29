@@ -1,8 +1,8 @@
 /* =================================================================
    GenZ Solutions — script.js
-   Handles: preloader, theme, scroll UI, counters, typing effect,
-   data rendering (projects, tech, gallery, etc.), search + load more,
-   lightbox, pricing countdown, forms, ripple, carousel & FAQ.
+   Handles: theme, scroll UI, counters, typing effect,
+   data rendering (projects, gallery, etc.), search + load more,
+   lightbox, enquiry form, ripple & FAQ.
    ================================================================= */
 (function () {
   "use strict";
@@ -145,20 +145,6 @@
     ["Additional Modules", "fa-puzzle-piece"], ["Bug Fixes", "fa-bug-slash"],
   ];
 
-  // Technologies: [name, icon, brand color]
-  const TECHNOLOGIES = [
-    ["Python", "fa-brands fa-python", "#3776AB"], ["Django", "fa-solid fa-server", "#0C9D58"],
-    ["Java", "fa-brands fa-java", "#EA2D2E"], ["Spring Boot", "fa-solid fa-leaf", "#6DB33F"],
-    ["C#", "fa-solid fa-hashtag", "#9B4F96"], ["ASP.NET Core", "fa-solid fa-server", "#512BD4"],
-    ["Bootstrap", "fa-brands fa-bootstrap", "#7952B3"], ["HTML5", "fa-brands fa-html5", "#E34F26"],
-    ["CSS3", "fa-brands fa-css3-alt", "#1572B6"], ["JavaScript", "fa-brands fa-js", "#F7DF1E"],
-    ["SQLite", "fa-solid fa-database", "#0EA5E9"], ["MySQL", "fa-solid fa-database", "#4479A1"],
-    ["PostgreSQL", "fa-solid fa-database", "#4169E1"], ["SQL Server", "fa-solid fa-database", "#CC2927"],
-    ["Git", "fa-brands fa-git-alt", "#F05032"],
-    ["GitHub", "fa-brands fa-github", "#8b5cf6"], ["REST API", "fa-solid fa-plug", "#6366f1"],
-    ["Chart.js", "fa-solid fa-chart-line", "#FF6384"], ["Font Awesome", "fa-brands fa-font-awesome", "#538DD7"],
-  ];
-
   // Gallery dashboards: [title, icon, gradient]
   const GALLERY = [
     ["Hospital Dashboard", "fa-hospital", "linear-gradient(135deg,#6366f1,#3b82f6)"],
@@ -171,83 +157,62 @@
 
   // Delivery kit items: [label, icon]
   const DELIVERY = [
-    ["Complete Source Code", "fa-code"], ["Database Files", "fa-database"], ["Documentation", "fa-book"],
-    ["Installation Guide", "fa-screwdriver-wrench"], ["Project Report", "fa-file-lines"],
-    ["PPT (Optional)", "fa-file-powerpoint"], ["ER Diagram", "fa-diagram-project"], ["Flowcharts", "fa-sitemap"],
-    ["Minor Bug Fixes", "fa-bug-slash"], ["Deployment Assistance", "fa-cloud-arrow-up"],
-    ["Project Explanation", "fa-chalkboard"], ["Viva Questions", "fa-circle-question"], ["Future Support", "fa-headset"],
+    ["Source Code Walkthrough", "fa-code"], ["Sample Database", "fa-database"], ["README & Setup Guide", "fa-book"],
+    ["ER Diagram", "fa-diagram-project"], ["Flowcharts", "fa-sitemap"], ["Code Reviews", "fa-magnifying-glass"],
+    ["Debugging Help", "fa-bug-slash"], ["Deployment Guidance", "fa-cloud-arrow-up"], ["Follow-up Support", "fa-headset"],
   ];
 
   // Why choose us: [title, icon, description]
   const WHY = [
-    ["Fast Delivery", "fa-bolt", "Get your project on time, often within 24 hours."],
-    ["Affordable Pricing", "fa-tags", "Student-friendly prices without hidden charges."],
-    ["Clean Code", "fa-code", "Readable, well-structured and easy to explain."],
-    ["Premium UI", "fa-wand-magic-sparkles", "Modern, polished interfaces that impress."],
-    ["100% Responsive", "fa-mobile-screen-button", "Looks great on mobile, tablet and desktop."],
-    ["Source Code Included", "fa-file-code", "Full source code is always yours to keep."],
-    ["Custom Development", "fa-sliders", "Built around your exact college requirements."],
-    ["Student Friendly", "fa-graduation-cap", "Made by people who understand student needs."],
-    ["Latest Technologies", "fa-microchip", "Current frameworks and best practices."],
-    ["Project Guidance", "fa-compass", "We guide you through every step of the way."],
-    ["Support After Delivery", "fa-headset", "Help continues even after you receive the project."],
+    ["Learn By Building", "fa-laptop-code", "You write real code with a mentor beside you, not just watch videos."],
+    ["Clear Pricing", "fa-tags", "The scope and final price are agreed in writing before you pay."],
+    ["Readable Code", "fa-code", "Well-structured examples that are easy to follow and extend."],
+    ["Modern UI", "fa-wand-magic-sparkles", "Clean, polished interfaces built with current tools."],
+    ["Responsive Design", "fa-mobile-screen-button", "Layouts designed for mobile, tablet and desktop."],
+    ["Built For Professionals", "fa-briefcase", "We build to your brief, then teach you how it was made."],
+    ["Current Technologies", "fa-microchip", "Django, Spring Boot and ASP.NET Core with good practices."],
+    ["Honest By Design", "fa-scale-balanced", "We teach and mentor. We never complete assessed work for students."],
+    ["Support After Handover", "fa-headset", "Questions and minor fixes are covered as agreed in your quote."],
   ];
 
   // Work process steps: [title, icon, description]
   const PROCESS = [
-    ["Share Requirements", "fa-pen-to-square", "Tell us your project idea and college needs."],
-    ["Requirement Discussion", "fa-comments", "We discuss scope, features and timeline together."],
-    ["Development", "fa-code", "We build your project with clean, modern code."],
-    ["Review", "fa-magnifying-glass", "You review the work and request any changes."],
-    ["Delivery", "fa-box-open", "Receive complete source code and documents."],
-    ["Support", "fa-headset", "We assist you through deployment and viva."],
+    ["Share Your Goal", "fa-pen-to-square", "Tell us what you want to learn or the website you need."],
+    ["Plan Together", "fa-comments", "We agree the scope, timeline and price in writing."],
+    ["Build", "fa-code", "Learners code with a mentor. Professionals get a build with regular updates."],
+    ["Review", "fa-magnifying-glass", "We go through the code together and fix what needs work."],
+    ["Launch", "fa-rocket", "Run it on your computer or put it online with our guidance."],
+    ["Support", "fa-headset", "Ask follow-up questions as you keep improving it."],
   ];
 
   // Simple workflow shown on Home + every project: [label, icon]
   const WORKFLOW = [
-    ["You tell your project name", "fa-comment-dots"],
-    ["We build the full-stack project", "fa-laptop-code"],
-    ["Live working demo on a call", "fa-video"],
-    ["You make the payment", "fa-indian-rupee-sign"],
-    ["We set it up & stay till it runs on your PC", "fa-screwdriver-wrench"],
-    ["We teach the workflow + full PPT & docs", "fa-graduation-cap"],
-  ];
-
-  // Testimonials: [quote, name, role, initials]
-  const TESTIMONIALS = [
-    ["GenZ delivered my Hospital Management System in just a day. The UI looked so professional that my guide thought I bought it from a company!", "Ananya Sharma", "Final Year, CSE", "AS"],
-    ["The code was clean and they explained every part for my viva. I scored the highest in my batch for the project demo.", "Rahul Verma", "B.Tech IT", "RV"],
-    ["Super affordable and the customization support was amazing. They added a payment gateway and charts exactly as I wanted.", "Sneha Patil", "MCA Student", "SP"],
-    ["I needed an Ecommerce site overnight and they actually delivered within 24 hours with full documentation. Lifesavers!", "Karthik Nair", "Final Year, ECE", "KN"],
-    ["From requirement to deployment, everything was smooth. The dashboard UI is genuinely better than most startup websites.", "Priya Reddy", "BCA Student", "PR"],
+    ["Tell us your goal", "fa-comment-dots"],
+    ["Agree the plan & price", "fa-file-signature"],
+    ["Set up your tools on a call", "fa-screwdriver-wrench"],
+    ["Build step by step", "fa-laptop-code"],
+    ["Review the code together", "fa-magnifying-glass"],
+    ["Launch it & keep learning", "fa-graduation-cap"],
   ];
 
   // FAQ: [question, answer]
   const FAQ = [
-    ["Can I request customization?", "Absolutely. Every project is fully customizable — we can add, remove or modify any module to match your college requirements."],
-    ["Can you build from scratch?", "Yes. While we have 100+ ready ideas, we also build completely new projects from scratch based on your unique concept."],
-    ["Can you deploy the project?", "Yes, we provide deployment guidance and assistance so your project runs on the cloud or your local machine without hassle."],
-    ["Will I receive source code?", "Always. Complete, well-structured source code is included in every package and it is yours to keep forever."],
-    ["Can extra modules be added?", "Definitely. Authentication, dashboards, REST APIs, payment gateways, AI chatbots and more can be added on request."],
-    ["Do you provide documentation?", "Yes. You get full documentation, an installation guide, project report, ER diagram and flowcharts with your delivery."],
-    ["How long does delivery take?", "Standard projects are delivered within 24 hours, and the Medium package within 3 days. Larger custom projects are scheduled together."],
-    ["Can I request modifications?", "Yes. Minor bug fixes and modifications are included, and we offer future support even after delivery."],
-  ];
-
-  // Contact channels: [label, value, icon, gradient]
-  const CONTACTS = [
-    ["Email", "yourmail@gmail.com", "fa-solid fa-envelope"],
-    ["WhatsApp", "+91 XXXXXXXXXX", "fa-brands fa-whatsapp"],
-    ["Instagram", "@genzsolutions", "fa-brands fa-instagram"],
-    ["LinkedIn", "/company/genzsolutions", "fa-brands fa-linkedin-in"],
-    ["GitHub", "/genzsolutions", "fa-brands fa-github"],
-    ["Location", "Bangalore, India", "fa-solid fa-location-dot"],
+    ["Who is this for?", "Students and beginners who want to learn full-stack development, and IT professionals or businesses who want a website or web app built."],
+    ["Will you do my college project for me?", "No. We teach, mentor and review, but we do not complete assignments, projects or reports that will be assessed."],
+    ["Can you build a website for my business?", "Yes. Tell us what you need and we will send a written quote with the scope, timeline and price."],
   ];
 
   /* ---- Shared chrome config (edit these with your real details) ---- */
-  const WHATSAPP_NUMBER = "+91 XXXXXXXXXX";            // TODO: your real number
-  const WHATSAPP_LINK = "https://wa.me/910000000000"; // TODO: replace 91XXXXXXXXXX
-  const EMAIL = "yourmail@gmail.com";
+  const WHATSAPP_NUMBER = "+91 80731 08052";
+  const WHATSAPP_LINK = "https://wa.me/918073108052";
+  const EMAIL = "dyvikmanju5@gmail.com";
+
+  // Contact channels: [label, value, icon, link]
+  const CONTACTS = [
+    ["WhatsApp", WHATSAPP_NUMBER, "fa-brands fa-whatsapp", WHATSAPP_LINK],
+    ["Email", EMAIL, "fa-solid fa-envelope", `mailto:${EMAIL}`],
+  ];
+
 
   // Navigation: [label, href, page-key]
   const NAV_LINKS = [
@@ -260,27 +225,25 @@
 
   // Trust badges: [label, icon]
   const TRUST = [
-    ["On-Time Guarantee", "fa-clock"], ["Plagiarism-Free Code", "fa-shield-halved"],
-    ["Source Code Included", "fa-file-code"], ["1-on-1 Live Support", "fa-headset"],
-    ["500+ Happy Students", "fa-users"], ["100% Customizable", "fa-sliders"],
+    ["Written Quotes", "fa-file-signature"], ["Learning First", "fa-graduation-cap"],
+    ["Readable Code", "fa-file-code"], ["1-on-1 Live Sessions", "fa-headset"],
+    ["Academic Integrity", "fa-scale-balanced"], ["Built To Your Brief", "fa-sliders"],
   ];
 
   // Detailed deliverables: [title, icon, desc]
   const DELIVERABLES_DETAIL = [
-    ["10-Slide PPT Presentation", "fa-file-powerpoint", "A polished, ready-to-present deck: objectives, modules, screenshots and conclusion."],
-    ["50+ Page Documentation", "fa-file-pdf", "Detailed PDF covering abstract, requirements, design, implementation and testing."],
-    ["Complete Source Code", "fa-file-code", "Clean, commented Python Django, Java Spring Boot or ASP.NET Core source that is fully yours to keep."],
-    ["Database & ER Diagram", "fa-diagram-project", "Ready database file plus a clear ER diagram of your schema."],
-    ["Installation Video", "fa-circle-play", "A step-by-step recorded video so you can set it up again anytime."],
-    ["Viva Questions & Answers", "fa-circle-question", "A curated set of likely viva questions with model answers."],
-    ["Flowcharts & DFDs", "fa-sitemap", "Visual flowcharts and data-flow diagrams for your report."],
-    ["Basics From Scratch", "fa-graduation-cap", "We explain every concept and code flow so you can defend it confidently."],
+    ["Sample Source Code", "fa-file-code", "Clean, commented Django, Spring Boot or ASP.NET Core code to study and extend."],
+    ["Live Code Walkthrough", "fa-video", "We go through how the frontend, backend and database work together."],
+    ["Database & ER Diagram", "fa-diagram-project", "A sample database and a clear diagram, so you learn how to design a schema."],
+    ["README & Setup Guide", "fa-book", "Step-by-step instructions to install and run the code on your own computer."],
+    ["Flowcharts & Diagrams", "fa-sitemap", "Visual explanations of how data moves through the app."],
+    ["Practice Tasks", "fa-list-check", "Small features to add yourself, so the concepts stick."],
   ];
 
   // Deployment add-ons: [platform, icon, price, desc]
   const DEPLOY = [
-    ["Render", "fa-solid fa-cloud", "from \u20b9499", "Full-stack Django hosting with a free tier \u2014 perfect for a live demo link."],
-    ["PythonAnywhere", "fa-brands fa-python", "from \u20b9399", "Beginner-friendly Django hosting that is popular for student projects."],
+    ["Render", "fa-solid fa-cloud", "from \u20b9499", "Full-stack hosting that works well with Django. Good for a first live app."],
+    ["PythonAnywhere", "fa-brands fa-python", "from \u20b9399", "Beginner-friendly hosting for Python and Django apps."],
     ["Vercel / Netlify", "fa-solid fa-bolt", "from \u20b9299", "Lightning-fast hosting for static or React frontends."],
     ["Railway", "fa-solid fa-train", "from \u20b9599", "Full-stack hosting with a managed database included."],
     ["Custom Domain", "fa-solid fa-globe", "from \u20b9399", "A professional yourproject.com style domain setup."],
@@ -290,49 +253,49 @@
   // Support procedure steps: [title, icon, desc]
   const SUPPORT_STEPS = [
     ["Book Your Slot", "fa-calendar-check", "Message us on WhatsApp and pick a time that suits you."],
-    ["Google Meet Call", "fa-video", "We connect 1-on-1 over Google Meet and share screens."],
-    ["Guided Installation", "fa-screwdriver-wrench", "We help install Python/Django, Java/Spring Boot or .NET/ASP.NET Core and every dependency on your PC."],
-    ["We Stay Till It Runs", "fa-circle-check", "We don't leave until the project runs perfectly on your system."],
-    ["Installation Video", "fa-circle-play", "You also get a recorded video to repeat the steps anytime."],
-    ["Workflow Walkthrough", "fa-graduation-cap", "Once it runs, we teach you the whole workflow \u2014 code, flow and concepts from the ground up."],
-    ["Viva Preparation", "fa-comments", "Practice viva questions and answers together so you feel ready."],
-    ["Ongoing Support", "fa-headset", "Message us anytime after delivery \u2014 we're still here to help."],
+    ["Google Meet Call", "fa-video", "We connect 1-on-1 and share screens."],
+    ["Guided Installation", "fa-screwdriver-wrench", "We help you install Python, Java or .NET and the other tools you need."],
+    ["Get It Running", "fa-circle-check", "We troubleshoot setup problems with you on your own computer."],
+    ["Understand The Code", "fa-graduation-cap", "We explain the code, the flow and the concepts from the ground up."],
+    ["Build Your Own Features", "fa-laptop-code", "You add features yourself while we guide and review."],
+    ["Practise Explaining", "fa-comments", "Talk through your own code clearly for interviews and discussions."],
+    ["Follow-up Support", "fa-headset", "Ask follow-up questions as agreed in your plan."],
   ];
 
   // What 1-on-1 support includes: [title, icon, desc]
   const SUPPORT_INCLUDES = [
-    ["1-on-1 Google Meet", "fa-video", "Face-to-face, screen-shared sessions \u2014 not just text replies."],
-    ["Setup Till It Runs", "fa-circle-check", "We help set it up and stay until it runs on YOUR computer, not just ours."],
-    ["Installation Video", "fa-circle-play", "A recorded walkthrough you can replay whenever you want."],
-    ["Workflow Explained", "fa-graduation-cap", "After setup, we teach the full project workflow \u2014 simply, with zero jargon."],
-    ["Viva Q&A Practice", "fa-comments", "Mock viva sessions so you walk in genuinely confident."],
-    ["WhatsApp Support", "fa-brands fa-whatsapp", "Quick help is always a message away, even after delivery."],
+    ["1-on-1 Google Meet", "fa-video", "Screen-shared sessions, not just text replies."],
+    ["Setup Help", "fa-circle-check", "Help getting the tools and sample code running on your computer."],
+    ["Concepts Explained", "fa-graduation-cap", "Frontend, backend, database and deployment in plain language."],
+    ["Code Reviews", "fa-magnifying-glass", "Feedback on code you wrote, with reasons behind every suggestion."],
+    ["Debugging Together", "fa-bug-slash", "Learn how to find and fix problems yourself."],
+    ["WhatsApp Support", "fa-brands fa-whatsapp", "Ask quick questions between sessions."],
   ];
 
   // Motivational quotes for students
   const QUOTES = [
-    "Don't just submit a project \u2014 demo something you're genuinely proud of.",
-    "Get a live website link you can actually flex on LinkedIn & your resume. \ud83d\ude80",
-    "Your viva should feel like a victory lap, not a panic attack.",
-    "Built by students, for students \u2014 we've been exactly where you are.",
+    "Don't just finish a project \u2014 understand every line of it.",
+    "The best way to learn full-stack development is to build something real.",
+    "Code you wrote yourself is the best thing you can show in an interview.",
+    "Learn it, build it, launch it.",
   ];
 
   // FAQ sets \u2014 selected per page via [data-faq]
   const FAQ_PRICING = [
-    ["How long does delivery take?", "Standard projects are delivered within 24 hours and the Medium package within 3 days. Larger custom builds are scheduled together."],
-    ["Will I receive the source code?", "Always. Complete, well-structured source code is included in every package and it is yours to keep forever."],
-    ["Does deployment cost extra?", "Yes. Deployment is an optional add-on because the cost depends on the platform and your software needs. We confirm the exact price after a quick chat."],
-    ["Do you provide documentation and PPT?", "Yes \u2014 every project includes a 50+ page documentation PDF and a ready 10-slide presentation, plus ER diagrams and flowcharts."],
-    ["Can extra modules be added?", "Definitely. Authentication, dashboards, REST APIs, payment gateways, AI chatbots and more can be added on request."],
-    ["Can you build completely from scratch?", "Yes. Beyond our 100+ ideas, we build brand-new projects from scratch based on your unique concept."],
+    ["Is the listed price final?", "Listed prices are starting prices. We confirm the scope and final price in writing before you pay anything."],
+    ["Will you do my college project for me?", "No. Our student plans are for learning. We do not complete assignments, projects, reports or presentations that will be assessed."],
+    ["Can I use the sample code?", "Yes, to learn, experiment and build on. Do not submit it as your own assessed work, and follow your college's rules on outside help."],
+    ["Does deployment cost extra?", "Yes, unless your package includes it. Hosting and domain providers also charge their own fees. We tell you the expected costs first."],
+    ["How long does it take?", "It depends on the scope. We agree a timeline with you before starting."],
+    ["What is the refund policy?", "You get a full refund if work has not started. See the refunds section of our <a href=\"terms.html#refunds\">Terms</a> for other cases."],
   ];
   const FAQ_SUPPORT = [
-    ["Will you help me install it on my PC?", "Yes! Over Google Meet we guide you through the full setup and we stay with you until the project runs perfectly on your own system."],
-    ["How does the 1-on-1 support work?", "We connect over Google Meet with screen sharing for setup and explanation, and stay reachable on WhatsApp for quick questions."],
-    ["Do you explain the code?", "Absolutely. We explain the basics from scratch \u2014 concepts, code flow and logic \u2014 so you can confidently defend your project."],
-    ["Do you provide an installation video?", "Yes, you receive a recorded installation video so you can repeat the steps any time without us."],
-    ["Do you help with the viva?", "Yes. You get curated viva questions with answers and we run mock viva practice with you."],
-    ["Is support available after delivery?", "Yes. We offer ongoing support and minor bug fixes even after your project is delivered."],
+    ["Will you help me install everything on my PC?", "Yes. We guide you through the setup on Google Meet with screen sharing."],
+    ["Do I need experience?", "No. We can start with the basics and move at your pace."],
+    ["Do you explain the code?", "Yes, that is the main purpose. We cover the concepts, code flow and logic, and you practise by adding features."],
+    ["Can you help with a project I am building for college?", "We can teach the concepts and help you understand errors, if your college allows outside help. You must write and submit your own work."],
+    ["Do you support IT professionals too?", "Yes. We build websites and web apps for professionals and businesses, and can explain the code when we hand it over."],
+    ["Is support available afterwards?", "Yes. The support period is agreed in your quote."],
   ];
 
   /* ============================================================ */
@@ -362,7 +325,7 @@
   // Projects: state for search + load-more
   const projectState = { term: "", visible: 12, step: 12 };
 
-  // Build the 6-step workflow flow diagram (shared: Home + project modal)
+  // Build the 6-step workflow flow diagram for the project modal
   function workflowHTML(compact) {
     return WORKFLOW.map(([label, icon], i) => `
       <div class="flow-step${compact ? " flow-step--sm" : ""}">
@@ -422,10 +385,6 @@
 
   // Render the simpler grids
   function renderGrids() {
-    // Home workflow diagram
-    const wf = $("#workflowDiagram");
-    if (wf) wf.innerHTML = workflowHTML(false);
-
     // Customization chips
     const cz = $("#customizationGrid");
     if (cz) {
@@ -437,17 +396,6 @@
         const iconClass = icon.includes("fa-") && icon.includes(" ") ? icon : `fa-solid ${icon}`;
         col.innerHTML = `<div class="custom-chip"><i class="${iconClass}"></i><span>${label}</span></div>`;
         cz.appendChild(col);
-      });
-    }
-
-    // Technologies
-    const tg = $("#techGrid");
-    if (tg) {
-      TECHNOLOGIES.forEach(([name, icon, color]) => {
-        const card = document.createElement("div");
-        card.className = "tech-card";
-        card.innerHTML = `<i class="${icon}" style="color:${color}"></i><span>${name}</span>`;
-        tg.appendChild(card);
       });
     }
 
@@ -466,12 +414,11 @@
               <i class="fa-solid ${icon}"></i>
               <div class="gallery-overlay">
                 <button class="btn btn-glass btn-ripple js-preview"><i class="fa-solid fa-eye me-1"></i>Preview</button>
-                <a href="#contact" class="btn btn-gradient btn-ripple"><i class="fa-solid fa-up-right-from-square me-1"></i>Live Demo</a>
+                <a href="contact.html" class="btn btn-gradient btn-ripple"><i class="fa-solid fa-comment-dots me-1"></i>Ask About This</a>
               </div>
             </div>
             <div class="gallery-card__body">
               <span class="gallery-card__title">${title}</span>
-              <i class="fa-solid fa-arrow-up-right-from-square text-mute"></i>
             </div>
           </div>`;
         gg.appendChild(col);
@@ -523,53 +470,22 @@
       });
     }
 
-    // Testimonials carousel
-    const ti = $("#testimonialInner");
-    const td = $("#testimonialDots");
-    if (ti && td) {
-      TESTIMONIALS.forEach(([quote, name, role, initials], i) => {
-        const slide = document.createElement("div");
-        slide.className = "carousel-item" + (i === 0 ? " active" : "");
-        slide.innerHTML = `
-          <div class="testimonial glass">
-            <div class="testimonial__stars">★★★★★</div>
-            <p class="testimonial__quote">${quote}</p>
-            <div class="testimonial__user">
-              <span class="testimonial__avatar">${initials}</span>
-              <div class="text-start">
-                <div class="testimonial__name">${name}</div>
-                <div class="testimonial__role">${role}</div>
-              </div>
-            </div>
-          </div>`;
-        ti.appendChild(slide);
-
-        const dot = document.createElement("button");
-        dot.type = "button";
-        dot.setAttribute("data-bs-target", "#testimonialCarousel");
-        dot.setAttribute("data-bs-slide-to", String(i));
-        if (i === 0) { dot.className = "active"; dot.setAttribute("aria-current", "true"); }
-        dot.setAttribute("aria-label", `Slide ${i + 1}`);
-        td.appendChild(dot);
-      });
-    }
-
     // FAQ accordion is rendered per page in renderFaq()
 
     // Contact cards
     const cg = $("#contactGrid");
     if (cg) {
-      CONTACTS.forEach(([label, value, icon], i) => {
+      CONTACTS.forEach(([label, value, icon, link], i) => {
         const col = document.createElement("div");
-        col.className = "col-sm-6 col-lg-12";
-        col.setAttribute("data-aos", "fade-right");
+        col.className = "col-md-6";
+        col.setAttribute("data-aos", "fade-up");
         col.setAttribute("data-aos-delay", String((i % 3) * 60));
         col.innerHTML = `
           <div class="contact-card">
             <div class="contact-card__icon"><i class="${icon}"></i></div>
             <div>
               <div class="contact-card__label">${label}</div>
-              <div class="contact-card__value">${value}</div>
+              <a class="contact-card__value" href="${link}">${value}</a>
             </div>
           </div>`;
         cg.appendChild(col);
@@ -588,16 +504,15 @@
       <div class="modal-detail-icon" style="background:${grad}"><i class="fa-solid ${icon}"></i></div>
       <p class="mb-2"><strong>${name}</strong></p>
       <p class="text-mute">${desc}</p>
-      <p class="mb-1 mt-3"><strong>Built with Python Django, Java Spring Boot or ASP.NET Core and includes:</strong></p>
+      <p class="mb-1 mt-3"><strong>What you can learn by building this:</strong></p>
       <ul class="modal-detail-list">
-        <li><i class="fa-solid fa-check"></i> Full CRUD operations (Create, Read, Update, Delete)</li>
-        <li><i class="fa-solid fa-check"></i> Authentication &amp; admin dashboard</li>
-        <li><i class="fa-solid fa-check"></i> Responsive, modern Bootstrap UI</li>
-        <li><i class="fa-solid fa-check"></i> Source code, database &amp; documentation</li>
-        <li><i class="fa-solid fa-check"></i> Free customization to match your requirements</li>
-        <li><i class="fa-solid fa-check"></i> Customizable scope — take only the frontend (&#8377;150) or only the backend (&#8377;200, code without DB)</li>
-        <li><i class="fa-solid fa-check"></i> We set it up on your system &amp; stay till it runs, then teach you the whole workflow</li>
+        <li><i class="fa-solid fa-check"></i> Create, read, update and delete (CRUD) operations</li>
+        <li><i class="fa-solid fa-check"></i> Login, roles and an admin dashboard</li>
+        <li><i class="fa-solid fa-check"></i> Responsive pages with Bootstrap</li>
+        <li><i class="fa-solid fa-check"></i> Database design and queries</li>
+        <li><i class="fa-solid fa-check"></i> Running and deploying a full-stack app</li>
       </ul>
+      <p class="text-mute mt-3 mb-0"><small>For learning and personal or business use. We do not complete assessed work. <a href="academic-integrity.html"><u>Academic integrity policy</u></a></small></p>
 
       <div class="modal-flow">
         <p class="modal-flow__title"><i class="fa-solid fa-diagram-project"></i> Tech Stack Flow</p>
@@ -605,7 +520,7 @@
       </div>
 
       <div class="modal-flow">
-        <p class="modal-flow__title"><i class="fa-solid fa-route"></i> How You'll Get This Project</p>
+        <p class="modal-flow__title"><i class="fa-solid fa-route"></i> How We'll Work Together</p>
         <div class="flow-diagram flow-diagram--modal">${workflowHTML(true)}</div>
       </div>`;
     const modal = bootstrap.Modal.getOrCreateInstance($("#projectModal"));
@@ -680,10 +595,11 @@
   function initTyping() {
     const el = $("#typedText");
     if (!el) return;
-    const words = ["Django CRUD apps", "Spring Boot apps", "ASP.NET Core apps", "responsive dashboards", "admin panels", "REST APIs", "your final-year project"];
+    const words = ["Django CRUD apps", "Spring Boot apps", "ASP.NET Core apps", "responsive dashboards", "admin panels", "REST APIs", "websites for professionals"];
     if (REDUCED) { el.textContent = words[0]; return; }
     let w = 0, c = 0, deleting = false;
     function loop() {
+      if (document.documentElement.hasAttribute("data-motion-off")) { setTimeout(loop, 500); return; }
       const word = words[w];
       el.textContent = word.slice(0, c);
       if (!deleting && c < word.length) { c++; setTimeout(loop, 80); }
@@ -692,112 +608,6 @@
       else { deleting = false; w = (w + 1) % words.length; setTimeout(loop, 250); }
     }
     loop();
-  }
-
-  /* ============================================================ */
-  /* HERO CODE MOCKUP ROTATOR (Django <-> Spring Boot)           */
-  /* ============================================================ */
-  const MOCKUPS = [
-    {
-      file: "views.py \u2014 GenZ",
-      icon: "fa-brands fa-python",
-      label: "Django",
-      sub: "Python \u00b7 Full Stack",
-      code:
-`<span class="c-key">from</span> django.shortcuts <span class="c-key">import</span> render
-<span class="c-key">from</span> .models <span class="c-key">import</span> Project
-
-<span class="c-key">def</span> <span class="c-fn">dashboard</span>(request):
-    projects = Project.objects.<span class="c-fn">all</span>()
-    <span class="c-key">return</span> render(
-        request,
-        <span class="c-str">"dashboard.html"</span>,
-        {<span class="c-str">"projects"</span>: projects},
-    )`
-    },
-    {
-      file: "ProjectController.java \u2014 GenZ",
-      icon: "fa-brands fa-java",
-      label: "Spring Boot",
-      sub: "Java \u00b7 Full Stack",
-      code:
-`<span class="c-key">@RestController</span>
-<span class="c-key">@RequestMapping</span>(<span class="c-str">"/projects"</span>)
-<span class="c-key">public class</span> <span class="c-fn">ProjectController</span> {
-
-    <span class="c-key">@Autowired</span>
-    ProjectRepository repo;
-
-    <span class="c-key">@GetMapping</span>
-    <span class="c-key">public</span> List&lt;Project&gt; <span class="c-fn">all</span>() {
-        <span class="c-key">return</span> repo.<span class="c-fn">findAll</span>();
-    }
-}`
-    },
-    {
-      file: "ProjectsController.cs \u2014 GenZ",
-      icon: "fa-solid fa-hashtag",
-      label: "ASP.NET Core",
-      sub: "C# \u00b7 Full Stack",
-      code:
-`<span class="c-key">[ApiController]</span>
-<span class="c-key">[Route(</span><span class="c-str">"projects"</span><span class="c-key">)]</span>
-<span class="c-key">public class</span> <span class="c-fn">ProjectsController</span> : ControllerBase
-{
-    <span class="c-key">private readonly</span> AppDbContext _db;
-
-    <span class="c-key">[HttpGet]</span>
-    <span class="c-key">public</span> IEnumerable&lt;Project&gt; <span class="c-fn">All</span>() =&gt;
-        _db.Projects.<span class="c-fn">ToList</span>();
-}`
-    }
-  ];
-
-  function initMockupRotator() {
-    const codeEl = $("#mockupCode");
-    if (!codeEl) return;
-    const fileEl = $("#mockupFile");
-    const icon = $("#mockupCardIcon");
-    const label = $("#mockupCardLabel");
-    const sub = $("#mockupCardSub");
-    if (REDUCED) return; // keep the initial Django snippet, no motion
-    codeEl.style.transition = "opacity .3s ease";
-    let i = 0;
-    setInterval(() => {
-      i = (i + 1) % MOCKUPS.length;
-      const m = MOCKUPS[i];
-      codeEl.style.opacity = "0";
-      setTimeout(() => {
-        codeEl.innerHTML = m.code;
-        if (fileEl) fileEl.textContent = m.file;
-        if (icon) icon.className = m.icon;
-        if (label) label.textContent = m.label;
-        if (sub) sub.textContent = m.sub;
-        codeEl.style.opacity = "1";
-      }, 300);
-    }, 4000);
-  }
-  function initCountdown() {
-    const el = $("#countdown");
-    if (!el) return;
-    const KEY = "cf_offer_deadline";
-    let deadline = +localStorage.getItem(KEY);
-    if (!deadline || deadline < Date.now()) {
-      deadline = Date.now() + 3 * 24 * 60 * 60 * 1000; // 3 days from now
-      localStorage.setItem(KEY, String(deadline));
-    }
-    function pad(n) { return String(n).padStart(2, "0"); }
-    function tick() {
-      let diff = deadline - Date.now();
-      if (diff <= 0) { el.textContent = "Offer ended"; return; }
-      const d = Math.floor(diff / 86400000); diff %= 86400000;
-      const h = Math.floor(diff / 3600000); diff %= 3600000;
-      const m = Math.floor(diff / 60000); diff %= 60000;
-      const s = Math.floor(diff / 1000);
-      el.textContent = `${d}d ${pad(h)}:${pad(m)}:${pad(s)}`;
-      requestAnimationFrame(() => setTimeout(tick, 1000));
-    }
-    tick();
   }
 
   /* ============================================================ */
@@ -822,12 +632,19 @@
     const header = $("#siteHeader");
     const toTop = $("#backToTop");
 
-    function onScroll() {
+    let queued = false;
+    function update() {
+      queued = false;
       const top = window.scrollY;
       const h = document.documentElement.scrollHeight - window.innerHeight;
-      if (progress) progress.style.width = (h > 0 ? (top / h) * 100 : 0) + "%";
+      if (progress) progress.style.transform = `scaleX(${h > 0 ? top / h : 0})`;
       header?.classList.toggle("is-scrolled", top > 10);
       toTop?.classList.toggle("is-visible", top > 500);
+    }
+    function onScroll() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(update);
     }
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
@@ -861,40 +678,32 @@
   /* FORMS                                                        */
   /* ============================================================ */
   function initForms() {
-    // Quote form
     const form = $("#quoteForm");
+    // Links such as contact.html?tech=Python%20Django preselect the technology
+    const tech = new URLSearchParams(location.search).get("tech");
+    if (form && tech) {
+      const option = Array.from($("#technology").options).find((o) => o.value === tech);
+      if (option) option.selected = true;
+    }
     form?.addEventListener("submit", (e) => {
       e.preventDefault();
-      const name = $("#fullName");
-      const email = $("#email");
       let ok = true;
-      [name, email].forEach((f) => {
+      ["#fullName", "#email", "#description", "#consent"].forEach((sel) => {
+        const f = $(sel);
         const valid = f.checkValidity();
         f.classList.toggle("is-invalid", !valid);
         if (!valid) ok = false;
       });
-      if (!ok) return;
-      const success = $("#formSuccess");
-      success.hidden = false;
-      form.reset();
-      $("#uploadText").textContent = "Upload Requirement (PDF / DOC / Image)";
-      success.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "center" });
-      setTimeout(() => { success.hidden = true; }, 6000);
-    });
+      if (!ok) { $(".is-invalid", form).focus(); return; }
 
-    // Upload filename (UI only)
-    $("#requirementFile")?.addEventListener("change", (e) => {
-      const f = e.target.files[0];
-      $("#uploadText").textContent = f ? f.name : "Upload Requirement (PDF / DOC / Image)";
-    });
-
-    // Newsletter
-    const news = $("#newsletterForm");
-    news?.addEventListener("submit", (e) => {
-      e.preventDefault();
-      $("#newsletterMsg").hidden = false;
-      news.reset();
-      setTimeout(() => { $("#newsletterMsg").hidden = true; }, 5000);
+      const status = $("#formStatus");
+      status.hidden = false;
+      const message = $$("[data-label]", form)
+        .filter((f) => f.value.trim())
+        .map((f) => `${f.dataset.label}: ${f.value.trim()}`)
+        .join("\n");
+      window.open(`${WHATSAPP_LINK}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+      status.textContent = "WhatsApp should now be open with your details filled in. Press send there to reach us.";
     });
   }
 
@@ -937,28 +746,25 @@
   }
 
   /* ============================================================ */
-  /* PRELOADER                                                    */
+  /* SCROLL REVEAL (elements with data-aos)                       */
   /* ============================================================ */
-  function hidePreloader() {
-    const pre = $("#preloader");
-    if (!pre) return;
-    pre.classList.add("is-done");
-    setTimeout(() => pre.remove(), 700);
-  }
-
-  /* ============================================================ */
-  /* ANIMATION LIBRARIES (AOS + ScrollReveal)                     */
-  /* ============================================================ */
-  function initAnimations() {
-    if (window.AOS) {
-      AOS.init({ duration: 800, easing: "ease-out-cubic", once: true, offset: 80, disable: REDUCED });
-    }
-    if (window.ScrollReveal && !REDUCED) {
-      const sr = ScrollReveal({ distance: "28px", duration: 700, easing: "cubic-bezier(.2,.8,.2,1)", origin: "bottom", interval: 70, reset: false, mobile: true });
-      // Reveal the JS-rendered grids that don't use AOS
-      sr.reveal(".tech-card", { interval: 60 });
-      sr.reveal(".project-card", { interval: 30, opacity: 0 });
-    }
+  function initReveal() {
+    if (REDUCED) return;
+    const below = $$("[data-aos]").filter((el) => el.getBoundingClientRect().top > window.innerHeight);
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(({ isIntersecting, target }) => {
+        if (!isIntersecting) return;
+        io.unobserve(target);
+        target.classList.add("is-in");
+        // Clear up afterwards so the element's own hover transitions work normally
+        setTimeout(() => target.classList.remove("reveal", "is-in"), 700 + (+target.dataset.aosDelay || 0));
+      });
+    }, { rootMargin: "0px 0px -40px 0px" });
+    below.forEach((el) => {
+      el.style.setProperty("--reveal-delay", `${el.dataset.aosDelay || 0}ms`);
+      el.classList.add("reveal");
+      io.observe(el);
+    });
   }
 
   /* ============================================================ */
@@ -999,8 +805,8 @@
         <div class="announce-bar" id="announceBar">
           <div class="container announce-bar__inner">
             <p class="announce-bar__text">
-              <i class="fa-solid fa-fire"></i>
-              Limited offer: projects from <strong>&#8377;249</strong> + free live demo link.
+              <i class="fa-solid fa-graduation-cap"></i>
+              <span>Learn full-stack development from <strong>&#8377;150</strong>, or get a website built.</span>
               <a href="${WHATSAPP_LINK}" target="_blank" rel="noopener" class="announce-bar__cta">
                 <i class="fa-brands fa-whatsapp"></i> Chat now
               </a>
@@ -1018,7 +824,7 @@
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
               aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
-              <span class="navbar-toggler-icon"></span>
+              <span class="toggler-bar"></span><span class="toggler-bar"></span><span class="toggler-bar"></span>
             </button>
             <div class="collapse navbar-collapse" id="mainNav">
               <ul class="navbar-nav ms-auto align-items-lg-center site-nav">${navItems}</ul>
@@ -1047,12 +853,7 @@
                   <span class="brand-mark"><span class="brand-mark__g">G</span><span class="brand-mark__z">Z</span></span>
                   <span class="brand-text">GenZ<span class="brand-text__accent">Solutions</span></span>
                 </a>
-                <p class="footer__about">Custom Python Django, Java Spring Boot &amp; ASP.NET Core full stack projects built for engineering students &mdash; premium UI, complete source code and real 1-on-1 support.</p>
-                <form class="newsletter" id="newsletterForm">
-                  <input type="email" placeholder="Your email for updates" aria-label="Newsletter email" required />
-                  <button type="submit" class="btn btn-gradient btn-ripple" aria-label="Subscribe"><i class="fa-solid fa-paper-plane"></i></button>
-                </form>
-                <p class="newsletter__msg" id="newsletterMsg" hidden>&#9989; Subscribed! Watch your inbox.</p>
+                <p class="footer__about">Full-stack mentoring for students and beginners, and websites for IT professionals and businesses. Python Django, Java Spring Boot &amp; ASP.NET Core.</p>
               </div>
               <div class="col-6 col-lg-2">
                 <h5 class="footer__title">Quick Links</h5>
@@ -1067,7 +868,7 @@
                 <h5 class="footer__title">Services</h5>
                 <ul class="footer__links">
                   <li><a href="contact.html">Get a Quote</a></li>
-                  <li><a href="projects.html#gallery">Live Demos</a></li>
+                  <li><a href="projects.html#gallery">Design Concepts</a></li>
                   <li><a href="packages.html#deploy">Deployment</a></li>
                   <li><a href="assistance.html">1-on-1 Support</a></li>
                 </ul>
@@ -1076,14 +877,13 @@
                 <h5 class="footer__title">Connect</h5>
                 <div class="footer__social">
                   <a href="${WHATSAPP_LINK}" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-                  <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                  <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-                  <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
                 </div>
-                <p class="footer__contact"><i class="fa-solid fa-envelope"></i> ${EMAIL}</p>
+                <p class="footer__contact"><i class="fa-solid fa-envelope"></i> <a href="mailto:${EMAIL}">${EMAIL}</a></p>
                 <ul class="footer__links footer__links--inline">
-                  <li><a href="#">Privacy Policy</a></li>
-                  <li><a href="#">Terms &amp; Conditions</a></li>
+                  <li><a href="terms.html">Terms</a></li>
+                  <li><a href="terms.html#refunds">Refunds</a></li>
+                  <li><a href="privacy.html">Privacy</a></li>
+                  <li><a href="academic-integrity.html">Academic Integrity</a></li>
                 </ul>
               </div>
             </div>
@@ -1180,6 +980,7 @@
       });
     }
 
+    $$("[data-email]").forEach((el) => { el.textContent = EMAIL; });
     renderFaq();
     initQuoteRotator();
   }
@@ -1220,6 +1021,7 @@
     el.textContent = QUOTES[0];
     if (REDUCED) return;
     setInterval(() => {
+      if (document.documentElement.hasAttribute("data-motion-off")) return;
       i = (i + 1) % QUOTES.length;
       el.style.opacity = "0";
       setTimeout(() => { el.textContent = QUOTES[i]; el.style.opacity = "1"; }, 350);
@@ -1251,13 +1053,11 @@
     bindRipples();
     initDelegation();
     initTyping();
-    initMockupRotator();
-    initCountdown();
     initCounters();
     initScrollUI();
     initAnnounce();
     initForms();
-    initAnimations();
+    initReveal();
   }
 
   // Render as soon as DOM is parsed so content is ready
@@ -1266,7 +1066,4 @@
   } else {
     init();
   }
-
-  // Hide preloader once everything (images/fonts) has loaded
-  window.addEventListener("load", () => setTimeout(hidePreloader, 350));
 })();
