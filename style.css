@@ -130,7 +130,7 @@ body {
 
 /* Hold space for the header until script.js adds it, so the page does not jump */
 body:not(:has(#siteHeader)) { padding-top: 134px; }
-@media (max-width: 575.98px) { body:not(:has(#siteHeader)) { padding-top: 184px; } }
+@media (max-width: 575.98px) { body:not(:has(#siteHeader)) { padding-top: 125px; } }
 
 /* Card grid gutters are wider than small screens */
 main { overflow-x: clip; }
@@ -294,7 +294,7 @@ img { max-width: 100%; display: block; }
 .project-card:hover .project-card__icon { transform: rotate(-8deg) scale(1.08); }
 .project-card__title { font-size: 1.08rem; margin-bottom: .4rem; }
 .project-card__desc { color: var(--text-soft); font-size: .9rem; margin-bottom: 1.1rem; }
-.project-card__btn { font-size: .86rem; font-weight: 600; color: var(--purple); display: inline-flex; align-items: center; gap: .4rem; cursor: pointer; background: none; border: none; padding: 0; }
+.project-card__btn { font-size: .86rem; font-weight: 600; color: var(--purple); display: inline-flex; align-items: center; gap: .4rem; cursor: pointer; background: none; border: none; min-height: 44px; margin: -.65rem 0; padding: 0; }
 .project-card__btn i { transition: transform .3s ease; }
 .project-card__btn:hover i { transform: translateX(4px); }
 
@@ -430,6 +430,7 @@ img { max-width: 100%; display: block; }
 .quote-form .form-control::placeholder { color: var(--text-mute); }
 .quote-form .form-control:focus, .quote-form .form-select:focus { border-color: var(--purple); box-shadow: 0 0 0 4px rgba(139, 92, 246, .18); background-color: var(--surface-2); color: var(--text); }
 [data-theme="dark"] .form-select { --bs-form-select-bg-img: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23aeb6d6' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e"); }
+.quote-form .form-select { padding-right: 2.5rem; text-overflow: ellipsis; }
 [data-theme="dark"] .form-select option { background: var(--bg-2); }
 .form-status { text-align: center; margin: 1.6rem 0 0; padding: 1.2rem; border-radius: 14px; background: var(--grad-soft); border: 1px solid var(--border-strong); color: var(--text); font-weight: 500; }
 
@@ -573,7 +574,7 @@ img { max-width: 100%; display: block; }
 .announce-bar__text i { color: #ffe08a; }
 .announce-bar__cta { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; gap: .35rem; }
 .announce-bar__cta:hover { color: #fff; opacity: .9; }
-.announce-bar__close { position: absolute; right: .8rem; top: 50%; transform: translateY(-50%); background: transparent; border: none; color: #fff; font-size: 1rem; cursor: pointer; opacity: .85; line-height: 1; }
+.announce-bar__close { position: absolute; right: .8rem; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; background: transparent; border: none; color: #fff; font-size: 1rem; cursor: pointer; opacity: .85; line-height: 1; }
 .announce-bar__close:hover { opacity: 1; }
 
 /* Floating WhatsApp button */
@@ -640,7 +641,17 @@ img { max-width: 100%; display: block; }
 @media (max-width: 575.98px) {
   .wa-float__label { display: none; }
   .wa-float { left: 1rem; bottom: 1rem; padding: .85rem; }
-  .announce-bar__text { font-size: .8rem; }
-  .announce-bar__close { right: .4rem; }
+  .announce-bar__inner { padding-block: .45rem; }
+  .announce-bar__text { display: block; text-align: center; font-size: .8rem; line-height: 1.5; }
+  .announce-bar__text > i { display: none; }
+  .announce-bar__close { right: 0; }
+  .hero .row { --bs-gutter-x: 1.5rem; }
+  .custom-chip { flex-direction: column; gap: .5rem; padding: .9rem .5rem; text-align: center; }
+  .custom-chip span { font-size: .84rem; line-height: 1.35; overflow-wrap: anywhere; }
+  .offer-badge { flex-wrap: nowrap; padding: .6rem 1rem; font-size: .85rem; line-height: 1.4; }
+  .hero__cta .btn { width: 100%; max-width: 340px; margin-inline: auto; }
+  .search-box input { font-size: 1rem; }
+  .footer { padding-bottom: 6rem; }
+  .footer__links a { display: inline-block; padding: .2rem 0; }
   .page-hero { padding-top: 2.4rem; }
 }

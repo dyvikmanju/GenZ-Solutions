@@ -36,7 +36,7 @@ stack-showcase { display: block; container-type: inline-size; text-align: left; 
 /* Hold space until components.js runs, so the page does not jump */
 stack-showcase:not(:defined) { min-height: 572px; }
 tech-marquee:not(:defined) { min-height: 64px; }
-@media (max-width: 575.98px) { stack-showcase:not(:defined) { min-height: 673px; } }
+@media (max-width: 575.98px) { stack-showcase:not(:defined) { min-height: 690px; } }
 
 /* Slides share one grid cell, so the height never changes between them */
 .showcase__stage { display: grid; overflow: hidden; border-radius: 16px; }
@@ -44,8 +44,8 @@ tech-marquee:not(:defined) { min-height: 64px; }
 .slide.is-active { visibility: visible; }
 .is-leaving ~ .slide.is-active, .slide.is-active:has(~ .is-leaving) { animation: slideIn .75s cubic-bezier(.22, .8, .2, 1) both; }
 .slide.is-leaving { animation: slideOut .75s cubic-bezier(.22, .8, .2, 1) both; }
-@keyframes slideIn { from { transform: translateX(calc(var(--dir, 1) * 104%)); } to { transform: none; } }
-@keyframes slideOut { from { visibility: visible; transform: none; } to { visibility: hidden; transform: translateX(calc(var(--dir, 1) * -104%)); } }
+@keyframes slideIn { from { transform: translateX(104%); } to { transform: none; } }
+@keyframes slideOut { from { visibility: visible; transform: none; } to { visibility: hidden; transform: translateX(-104%); } }
 
 /* Each part of a slide arrives after the one before it */
 .slide.is-active :is(.slide__head, .slide__app, .slide__chips > div) { animation: partIn .55s cubic-bezier(.2, .9, .3, 1.15) var(--at) both; }
@@ -77,7 +77,7 @@ tech-marquee:not(:defined) { min-height: 64px; }
 .c-key { color: #c084fc; } .c-fn { color: #7dd3fc; } .c-str { color: #6ee7b7; }
 
 /* Sample app screen */
-.slide__app { display: none; flex: 0 0 184px; padding: .8rem; border-radius: 14px; background: #161b36; border: 1px solid var(--line); }
+.slide__app { flex: 0 0 184px; padding: .8rem; border-radius: 14px; background: #161b36; border: 1px solid var(--line); }
 .slide__app > strong { display: block; margin: .6rem 0 .7rem; font-family: var(--font-display); font-size: .88rem; color: #eef1ff; }
 .slide__host { display: block; padding: .2rem .5rem; border-radius: 6px; background: rgba(0, 0, 0, .3); font: 400 .66rem var(--font-mono); color: #aeb6d6; }
 .slide__app > div { height: 104px; }
@@ -108,21 +108,34 @@ tech-marquee:not(:defined) { min-height: 64px; }
 .slide__chips strong { display: block; font-family: var(--font-display); font-size: .9rem; line-height: 1.3; }
 .slide__chips small { display: block; color: var(--text-soft); font-size: .8rem; line-height: 1.4; }
 
-.showcase__controls { display: flex; align-items: center; gap: .3rem; margin-top: .9rem; }
-.showcase__track { flex: 1; display: flex; gap: .5rem; margin-right: .8rem; }
+.showcase__controls { position: relative; display: flex; align-items: center; gap: .8rem; min-height: 36px; margin-top: .5rem; }
+.showcase__track { flex: 1; display: flex; gap: .5rem; }
 .showcase__track span { flex: 1; height: 3px; border-radius: 2px; overflow: hidden; background: var(--border-strong); }
 .showcase__track i { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
 .showcase__track .is-active i { transform: none; }
-.is-auto .showcase__track .is-active i { animation: slideTimer 7s linear forwards; }
+.showcase__track .is-active i { animation: slideTimer 7s linear forwards; }
 .is-offscreen .showcase__track i { animation-play-state: paused !important; }
 @keyframes slideTimer { from { transform: scaleX(0); } to { transform: none; } }
 .showcase__controls button { width: 36px; height: 36px; border: 0; border-radius: 10px; background: transparent; color: var(--text-soft); font-size: .8rem; }
 .showcase__controls button:hover { background: var(--surface-2); color: var(--text); }
 
-@container (min-width: 540px) { .slide__app { display: block; } }
-@container (max-width: 400px) {
-  .slide__body pre { font-size: .73rem; }
-  .slide__chips { grid-template-columns: 1fr; }
+/* Phones: the sample app moves under the code instead of beside it */
+@container (max-width: 539.98px) {
+  .slide__head { gap: .8rem; }
+  .slide__icon { width: 48px; height: 48px; font-size: 1.4rem; }
+  .slide__head strong { font-size: 1.3rem; }
+  .slide__head div > span { display: block; font-size: .9rem; line-height: 1.4; }
+  .slide__body { flex-direction: column; align-items: stretch; gap: .8rem; min-height: 0; padding: .9rem .8rem .8rem .3rem; }
+  .slide__body pre { align-self: auto; flex: none; min-height: calc(12 * 1.7em); font-size: clamp(.62rem, 3.35cqi, .82rem); }
+  .code-line::before { width: 1.6em; margin-right: .9em; }
+  .slide__app { flex: none; margin-left: .5rem; }
+  .slide__app > div { height: 84px; }
+  .app-ring span { width: 80px; height: 80px; }
+  .slide__chips { gap: .6rem; }
+  .slide__chips > div { padding: .65rem .8rem; }
+  .slide__chips i { display: none; }
+  .slide__chips strong { font-size: .84rem; }
+  .slide__chips small { font-size: .75rem; }
 }
 
 /* ============================================================== */
@@ -178,8 +191,16 @@ stack-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250p
 [data-motion-off] :is(stack-showcase *, .type-cursor, .offer-badge) { animation: none !important; }
 [data-motion-off] .marquee__track { animation-play-state: paused; }
 
+/* Reduced motion (also set by Remote Desktop): keep playing, but fade instead of move */
 @media (prefers-reduced-motion: reduce) {
-  stack-showcase * { animation: none !important; }
+  stack-showcase .slide, stack-showcase .slide * { animation-duration: .6s !important; }
+  stack-showcase .showcase__track i { animation-duration: 7s !important; }
+  @keyframes slideIn { from { opacity: 0; } }
+  @keyframes slideOut { from { visibility: visible; opacity: 1; } to { visibility: hidden; opacity: 0; } }
+  @keyframes partIn { from { opacity: 0; } }
+  @keyframes codeIn { from { opacity: 0; } }
+  @keyframes growUp { from { opacity: 0; } }
+  @keyframes turnIn { from { opacity: 0; } }
   .marquee__track { width: auto; }
   .marquee__track ul { flex-wrap: wrap; justify-content: center; row-gap: .8rem; }
   .marquee__track ul + ul { display: none; }

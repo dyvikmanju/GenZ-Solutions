@@ -134,9 +134,7 @@
         <div class="showcase__stage">${STACKS.map((s, i) => this.slide(s, i)).join("")}</div>
         <div class="showcase__controls">
           <div class="showcase__track" aria-hidden="true">${STACKS.map((s) => `<span style="--accent:${s.accent}"><i></i></span>`).join("")}</div>
-          <button type="button" data-step="-1" aria-label="Previous slide"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-          <button type="button" class="showcase__pause"></button>
-          <button type="button" data-step="1" aria-label="Next slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+          <button type="button" class="showcase__pause visually-hidden-focusable"></button>
         </div>`;
 
       this.slides = [...this.querySelectorAll(".slide")];
@@ -144,18 +142,14 @@
       this.pause = this.querySelector(".showcase__pause");
 
       // The progress line is also the timer, so pausing it pauses the slideshow
-      this.marks.forEach((m) => m.firstElementChild.addEventListener("animationend", () => this.go(1)));
-      this.querySelectorAll("[data-step]").forEach((b) => b.addEventListener("click", () => this.go(+b.dataset.step)));
+      this.marks.forEach((m) => m.firstElementChild.addEventListener("animationend", () => this.next()));
       this.pause.addEventListener("click", () => {
         root.toggleAttribute("data-motion-off");
         this.labelPause();
       });
 
-      if (REDUCED) this.pause.remove();
-      else {
-        this.classList.add("is-auto");
-        new IntersectionObserver(([e]) => this.classList.toggle("is-offscreen", !e.isIntersecting)).observe(this);
-      }
+      // Plays for everyone. With reduced motion on, components.css swaps the slides for fades.
+      new IntersectionObserver(([e]) => this.classList.toggle("is-offscreen", !e.isIntersecting)).observe(this);
       this.labelPause();
       this.index = 0;
       this.slides[0].classList.add("is-active");
@@ -193,13 +187,13 @@
     labelPause() {
       const off = root.hasAttribute("data-motion-off");
       this.pause.setAttribute("aria-label", off ? "Play animations" : "Pause animations");
+      // Only shown when reached with the keyboard
       this.pause.innerHTML = `<i class="fa-solid ${off ? "fa-play" : "fa-pause"}" aria-hidden="true"></i>`;
     }
 
-    go(step) {
+    next() {
       const from = this.index;
-      this.index = (from + step + STACKS.length) % STACKS.length;
-      this.style.setProperty("--dir", step);
+      this.index = (from + 1) % STACKS.length;
       this.slides.forEach((el, n) => {
         el.classList.toggle("is-active", n === this.index);
         el.classList.toggle("is-leaving", n === from);
